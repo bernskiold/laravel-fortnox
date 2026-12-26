@@ -19,7 +19,7 @@ it('reads a list that Fortnox sends without page information', function () {
 });
 
 it('returns an invoice preview as a PDF', function () {
-    Http::fake(['*/invoices/7/preview' => Http::response('%PDF-1.4', headers: ['Content-Type' => 'application/pdf'])]);
+    Http::fake(['*/invoices-v2/7/preview' => Http::response('%PDF-1.4', headers: ['Content-Type' => 'application/pdf'])]);
 
     expect(fortnox()->invoices()->preview(7))->toBe('%PDF-1.4');
 });
