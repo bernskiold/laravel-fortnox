@@ -7,15 +7,11 @@ namespace BernskioldMedia\Fortnox\Contracts\Resources;
  */
 trait HasVersion2
 {
-    protected string $version = '';
-
     /**
-     * Use version 2 of the endpoint, such as "invoices-v2".
+     * The endpoint in the version chosen in the config, such as "invoices-v2".
      */
-    public function v2(): static
+    protected function versioned(string $endpoint): string
     {
-        $this->version = '-v2';
-
-        return $this;
+        return (int) config('fortnox.version') === 1 ? $endpoint : $endpoint.'-v2';
     }
 }
