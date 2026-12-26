@@ -13,10 +13,12 @@ class ListResponse
 
     public function __construct(object $raw, string $dataKey)
     {
-        $this->totalRecords = $raw->MetaInformation->{"@TotalResources"};
-        $this->totalPages = $raw->MetaInformation->{"@TotalPages"};
-        $this->currentPage = $raw->MetaInformation->{"@CurrentPage"};
         $this->data = collect($raw->{$dataKey});
+
+        // Fortnox leaves out the page information for lists it always gives in full.
+        $this->totalRecords = $raw->MetaInformation->{"@TotalResources"} ?? $this->data->count();
+        $this->totalPages = $raw->MetaInformation->{"@TotalPages"} ?? 1;
+        $this->currentPage = $raw->MetaInformation->{"@CurrentPage"} ?? 1;
     }
 
     public function hasMore(): bool

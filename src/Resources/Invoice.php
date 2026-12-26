@@ -79,9 +79,12 @@ class Invoice extends BaseResource
         return $this->client->put($this->getEndpoint()."/$id/warehouseready");
     }
 
-    public function print(int $id): object
+    /**
+     * The PDF.
+     */
+    public function print(int $id): string
     {
-        return $this->client->get($this->getEndpoint()."/$id/print");
+        return $this->client->contents($this->getEndpoint()."/$id/print");
     }
 
     public function sendViaEmail(int $id): object
@@ -89,14 +92,20 @@ class Invoice extends BaseResource
         return $this->client->get($this->getEndpoint()."/$id/email");
     }
 
-    public function printReminder(int $id): object
+    /**
+     * The PDF.
+     */
+    public function printReminder(int $id): string
     {
-        return $this->client->get($this->getEndpoint()."/$id/printreminder");
+        return $this->client->contents($this->getEndpoint()."/$id/printreminder");
     }
 
-    public function preview(int $id): object
+    /**
+     * The PDF.
+     */
+    public function preview(int $id): string
     {
-        return $this->client->get($this->getEndpoint()."/$id/preview");
+        return $this->client->contents($this->getEndpoint()."/$id/preview");
     }
 
     public function sendViaPrintingService(int $id): object

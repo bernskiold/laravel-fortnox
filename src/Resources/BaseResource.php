@@ -29,6 +29,22 @@ abstract class BaseResource
 
     abstract protected function getEndpoint(): string;
 
+    /**
+     * The endpoint followed by the given parts, such as "invoices/7/bookkeep".
+     */
+    protected function path(int|string ...$parts): string
+    {
+        return implode('/', [$this->getEndpoint(), ...array_map(fn (int|string $part): string => rawurlencode((string) $part), $parts)]);
+    }
+
+    /**
+     * The record in an answer, which Fortnox wraps in a key with its name.
+     */
+    protected function record(object $response): object
+    {
+        return $response->{$this->getSingularKey()};
+    }
+
     protected function getSingularKey(): string
     {
         return Str::studly((new ReflectionClass($this))->getShortName());

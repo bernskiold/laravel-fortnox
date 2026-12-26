@@ -2,9 +2,20 @@
 
 namespace BernskioldMedia\Fortnox;
 
+use GuzzleHttp\Psr7\MultipartStream;
+use GuzzleHttp\Psr7\Query;
 use Illuminate\Http\Client\PendingRequest;
+use Illuminate\Http\Client\Response;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Str;
 
+/**
+ * Endpoints are relative to the base URL, such as "customers/1". The ones that
+ * start with "/api/" are relative to its host, because Fortnox keeps its newer
+ * APIs outside "/3/".
+ *
+ * An answer is an object, a list of objects, or null when Fortnox sends no content.
+ */
 class FortnoxClient
 {
     public PendingRequest $request;
@@ -19,43 +30,90 @@ class FortnoxClient
             ->baseUrl($this->baseUrl);
     }
 
-    public function get(string $endpoint, array $query = []): object
+    public function get(string $endpoint, array $query = []): mixed
     {
-        return $this->request
-            ->get($endpoint, $query)
-            ->throw()
-            ->object();
+        return $this->send('GET', $endpoint, $query)->object();
     }
 
+    /**
+     * The answer as it is, for files such as PDF and SIE.
+     */
     public function contents(string $endpoint, array $query = []): string
     {
-        return $this->request
-            ->get($endpoint, $query)
-            ->throw()
-            ->body();
+        return $this->send('GET', $endpoint, $query)->body();
     }
 
-    public function post(string $endpoint, array $data = []): object
+    public function post(string $endpoint, array $data = [], array $query = []): mixed
     {
-        return $this->request
-            ->post($endpoint, $data)
+        return $this->send('POST', $endpoint, $query, ['json' => $data])->object();
+    }
+
+    public function put(string $endpoint, array|string $data = [], array $query = [], array $headers = []): mixed
+    {
+        return $this->send('PUT', $endpoint, $query, ['json' => $data], $headers)->object();
+    }
+
+    public function patch(string $endpoint, array $data = [], array $query = [], array $headers = []): mixed
+    {
+        return $this->send('PATCH', $endpoint, $query, ['json' => $data], $headers)->object();
+    }
+
+    public function delete(string $endpoint, array $data = [], array $query = []): bool
+    {
+        return $this->send('DELETE', $endpoint, $query, $data === [] ? [] : ['json' => $data])->successful();
+    }
+
+    /**
+     * Sends a file as the form field "file", together with any other fields.
+     *
+     * @param  array<string, string>  $fields
+     */
+    public function upload(string $endpoint, string $contents, string $filename, array $query = [], array $fields = [], string $method = 'POST'): mixed
+    {
+        $parts = [['name' => 'file', 'contents' => $contents, 'filename' => $filename]];
+
+        foreach ($fields as $name => $value) {
+            $parts[] = ['name' => $name, 'contents' => $value];
+        }
+
+        $form = new MultipartStream($parts);
+
+        // Laravel's attach() would keep the JSON content type set above.
+        return (clone $this->request)
+            ->withBody((string) $form, 'multipart/form-data; boundary='.$form->getBoundary())
+            ->send($method, $this->url($endpoint, $query))
             ->throw()
             ->object();
     }
 
-    public function put(string $endpoint, array $data = []): object
+    /**
+     * The whole response, for its headers or for an endpoint without a resource.
+     *
+     * @param  array<string, mixed>  $options  Guzzle options, such as "json".
+     */
+    public function send(string $method, string $endpoint, array $query = [], array $options = [], array $headers = []): Response
     {
-        return $this->request
-            ->put($endpoint, $data)
-            ->throw()
-            ->object();
+        return (clone $this->request)
+            ->replaceHeaders($headers)
+            ->send($method, $this->url($endpoint, $query), $options)
+            ->throw();
     }
 
-    public function delete(string $endpoint, array $data = []): bool
+    /**
+     * Fortnox reads a list as the same parameter repeated, without brackets.
+     */
+    private function url(string $endpoint, array $query): string
     {
-        return $this->request
-            ->delete($endpoint, $data)
-            ->throw()
-            ->successful();
+        if (str_starts_with($endpoint, '/api/')) {
+            $endpoint = preg_replace('#^(https?://[^/]+).*$#', '$1', $this->baseUrl).$endpoint;
+        }
+
+        $asText = fn (mixed $value): mixed => is_bool($value) ? ($value ? 'true' : 'false') : $value;
+        $query = Query::build(array_map(
+            fn (mixed $value): mixed => is_array($value) ? array_map($asText, $value) : $asText($value),
+            array_filter($query, fn (mixed $value): bool => $value !== null),
+        ));
+
+        return $query === '' ? $endpoint : $endpoint.(Str::contains($endpoint, '?') ? '&' : '?').$query;
     }
 }
