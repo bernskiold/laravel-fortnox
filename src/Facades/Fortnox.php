@@ -8,6 +8,9 @@ use BernskioldMedia\Fortnox\Resources\AccountChart;
 use BernskioldMedia\Fortnox\Resources\Article;
 use BernskioldMedia\Fortnox\Resources\ArticleFileConnection;
 use BernskioldMedia\Fortnox\Resources\ArticleUrlConnection;
+use BernskioldMedia\Fortnox\Resources\Asset;
+use BernskioldMedia\Fortnox\Resources\AssetFileConnection;
+use BernskioldMedia\Fortnox\Resources\AssetType;
 use BernskioldMedia\Fortnox\Resources\Contract;
 use BernskioldMedia\Fortnox\Resources\ContractAccrual;
 use BernskioldMedia\Fortnox\Resources\ContractTemplate;
@@ -24,6 +27,8 @@ use BernskioldMedia\Fortnox\Resources\ModeOfPayment;
 use BernskioldMedia\Fortnox\Resources\NoxFinansInvoice;
 use BernskioldMedia\Fortnox\Resources\Offer;
 use BernskioldMedia\Fortnox\Resources\Order;
+use BernskioldMedia\Fortnox\Resources\PreDefinedAccount;
+use BernskioldMedia\Fortnox\Resources\PreDefinedVoucherSeries;
 use BernskioldMedia\Fortnox\Resources\Price;
 use BernskioldMedia\Fortnox\Resources\PriceList;
 use BernskioldMedia\Fortnox\Resources\PrintTemplate;
@@ -31,12 +36,17 @@ use BernskioldMedia\Fortnox\Resources\Project;
 use BernskioldMedia\Fortnox\Resources\Sie;
 use BernskioldMedia\Fortnox\Resources\Supplier;
 use BernskioldMedia\Fortnox\Resources\SupplierInvoice;
+use BernskioldMedia\Fortnox\Resources\SupplierInvoiceAccrual;
+use BernskioldMedia\Fortnox\Resources\SupplierInvoiceExternalUrlConnection;
+use BernskioldMedia\Fortnox\Resources\SupplierInvoiceFileConnection;
 use BernskioldMedia\Fortnox\Resources\SupplierInvoicePayment;
 use BernskioldMedia\Fortnox\Resources\TaxReduction;
 use BernskioldMedia\Fortnox\Resources\TermsOfDelivery;
 use BernskioldMedia\Fortnox\Resources\TermsOfPayment;
 use BernskioldMedia\Fortnox\Resources\Unit;
 use BernskioldMedia\Fortnox\Resources\Voucher;
+use BernskioldMedia\Fortnox\Resources\VoucherFileConnection;
+use BernskioldMedia\Fortnox\Resources\VoucherSeries;
 use BernskioldMedia\Fortnox\Resources\WayOfDelivery;
 use Illuminate\Support\Facades\Facade;
 
@@ -47,6 +57,9 @@ use Illuminate\Support\Facades\Facade;
  * @method static Article articles()
  * @method static ArticleFileConnection articleFileConnections()
  * @method static ArticleUrlConnection articleUrlConnections()
+ * @method static Asset assets()
+ * @method static AssetFileConnection assetFileConnections()
+ * @method static AssetType assetTypes()
  * @method static Contract contracts()
  * @method static ContractAccrual contractAccruals()
  * @method static ContractTemplate contractTemplates()
@@ -63,6 +76,8 @@ use Illuminate\Support\Facades\Facade;
  * @method static NoxFinansInvoice noxFinansInvoices()
  * @method static Offer offers()
  * @method static Order orders()
+ * @method static PreDefinedAccount preDefinedAccounts()
+ * @method static PreDefinedVoucherSeries preDefinedVoucherSeries()
  * @method static Price prices()
  * @method static PriceList priceLists()
  * @method static PrintTemplate printTemplates()
@@ -71,12 +86,17 @@ use Illuminate\Support\Facades\Facade;
  * @method static Sie sie()
  * @method static Supplier suppliers()
  * @method static SupplierInvoice supplierInvoices()
+ * @method static SupplierInvoiceAccrual supplierInvoiceAccruals()
+ * @method static SupplierInvoiceExternalUrlConnection supplierInvoiceExternalUrlConnections()
+ * @method static SupplierInvoiceFileConnection supplierInvoiceFileConnections()
  * @method static SupplierInvoicePayment supplierInvoicePayments()
  * @method static TaxReduction taxReductions()
  * @method static TermsOfDelivery termsOfDeliveries()
  * @method static TermsOfPayment termsOfPayments()
  * @method static Unit units()
  * @method static Voucher vouchers()
+ * @method static VoucherFileConnection voucherFileConnections()
+ * @method static VoucherSeries voucherSeries()
  * @method static WayOfDelivery wayOfDeliveries()
  *
  * @see \BernskioldMedia\Fortnox\Fortnox

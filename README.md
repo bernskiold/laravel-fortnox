@@ -97,6 +97,9 @@ These are the methods of the facade, by area:
 | --- | --- |
 | Sales | `contractAccruals`, `contracts`, `contractTemplates`, `customerReferences`, `customers`, `invoiceAccruals`, `invoicePayments`, `invoices`, `noxFinansInvoices`, `offers`, `orders`, `taxReductions` |
 | Registers | `articleFileConnections`, `articles`, `articleUrlConnections`, `costCenters`, `currencies`, `labels`, `modesOfPayments`, `priceLists`, `prices`, `printTemplates`, `projects`, `termsOfDeliveries`, `termsOfPayments`, `units`, `wayOfDeliveries` |
+| Accounting | `accountCharts`, `accounts`, `financialYears`, `preDefinedAccounts`, `preDefinedVoucherSeries`, `sie`, `voucherFileConnections`, `vouchers`, `voucherSeries` |
+| Purchasing | `supplierInvoiceAccruals`, `supplierInvoiceExternalUrlConnections`, `supplierInvoiceFileConnections`, `supplierInvoicePayments`, `supplierInvoices`, `suppliers` |
+| Assets | `assetFileConnections`, `assets`, `assetTypes` |
 
 ### Changing the token storage
 
