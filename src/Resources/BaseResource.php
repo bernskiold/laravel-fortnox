@@ -32,9 +32,9 @@ abstract class BaseResource
     /**
      * The endpoint followed by the given parts, such as "invoices/7/bookkeep".
      */
-    protected function path(int|string ...$parts): string
+    protected function path(int|float|string ...$parts): string
     {
-        return implode('/', [$this->getEndpoint(), ...array_map(fn (int|string $part): string => rawurlencode((string) $part), $parts)]);
+        return implode('/', [$this->getEndpoint(), ...array_map(fn (int|float|string $part): string => rawurlencode((string) $part), $parts)]);
     }
 
     /**
