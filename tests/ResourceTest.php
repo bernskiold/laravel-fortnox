@@ -38,3 +38,9 @@ it('escapes a record number', function () {
 
     Http::assertSent(fn (Request $request) => $request->url() === 'https://api.fortnox.se/3/customers/A%2F1%20%232');
 });
+
+it('gets a voucher by its series and number', function (array $id) {
+    Http::fake(['https://api.fortnox.se/3/vouchers/A/12?financialyear=3' => Http::response(['Voucher' => ['VoucherNumber' => 12]])]);
+
+    expect(fortnox()->vouchers()->financialYear(3)->get(...$id)->VoucherNumber)->toBe(12);
+})->with([[['A', 12]], [['A/12']]]);
