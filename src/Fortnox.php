@@ -5,6 +5,7 @@ namespace BernskioldMedia\Fortnox;
 use BernskioldMedia\Fortnox\Resources\AbsenceTransaction;
 use BernskioldMedia\Fortnox\Resources\Account;
 use BernskioldMedia\Fortnox\Resources\AccountChart;
+use BernskioldMedia\Fortnox\Resources\Archive;
 use BernskioldMedia\Fortnox\Resources\Article;
 use BernskioldMedia\Fortnox\Resources\ArticleFileConnection;
 use BernskioldMedia\Fortnox\Resources\ArticleUrlConnection;
@@ -25,7 +26,9 @@ use BernskioldMedia\Fortnox\Resources\EmailSender;
 use BernskioldMedia\Fortnox\Resources\Employee;
 use BernskioldMedia\Fortnox\Resources\EuVatLimitRegulation;
 use BernskioldMedia\Fortnox\Resources\Expense;
+use BernskioldMedia\Fortnox\Resources\FileAttachment;
 use BernskioldMedia\Fortnox\Resources\FinancialYear;
+use BernskioldMedia\Fortnox\Resources\Inbox;
 use BernskioldMedia\Fortnox\Resources\Invoice;
 use BernskioldMedia\Fortnox\Resources\InvoiceAccrual;
 use BernskioldMedia\Fortnox\Resources\InvoicePayment;
@@ -81,6 +84,11 @@ class Fortnox
     public function accountCharts(): AccountChart
     {
         return new AccountChart($this->client);
+    }
+
+    public function archive(): Archive
+    {
+        return new Archive($this->client);
     }
 
     public function articles(): Article
@@ -183,9 +191,19 @@ class Fortnox
         return new Expense($this->client);
     }
 
+    public function fileAttachments(): FileAttachment
+    {
+        return new FileAttachment($this->client);
+    }
+
     public function financialYears(): FinancialYear
     {
         return new FinancialYear($this->client);
+    }
+
+    public function inbox(): Inbox
+    {
+        return new Inbox($this->client);
     }
 
     public function invoices(): Invoice

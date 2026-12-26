@@ -1,0 +1,53 @@
+{
+    "DELETE /3/archive": null,
+    "GET /3/archive": {
+        "Folder": {
+            "Sample": true
+        }
+    },
+    "POST /3/archive": {
+        "File": {
+            "Sample": true
+        }
+    },
+    "DELETE /3/archive/{id}": null,
+    "GET /3/archive/{id}": {
+        "Folder": {
+            "Sample": true
+        }
+    },
+    "GET /3/inbox": {
+        "Folder": {
+            "Sample": true
+        }
+    },
+    "POST /3/inbox": {
+        "File": {
+            "Sample": true
+        }
+    },
+    "DELETE /3/inbox/{Id}": null,
+    "GET /3/inbox/{Id}": {
+        "Folder": {
+            "Sample": true
+        }
+    },
+    "GET /api/fileattachments/attachments-v1": [
+        {
+            "Sample": true
+        }
+    ],
+    "POST /api/fileattachments/attachments-v1": {
+        "Sample": true
+    },
+    "GET /api/fileattachments/attachments-v1/numberofattachments": [
+        {
+            "Sample": true
+        }
+    ],
+    "POST /api/fileattachments/attachments-v1/validateincludedonsend": null,
+    "DELETE /api/fileattachments/attachments-v1/{attachmentId}": null,
+    "PUT /api/fileattachments/attachments-v1/{attachmentId}": {
+        "Sample": true
+    }
+}

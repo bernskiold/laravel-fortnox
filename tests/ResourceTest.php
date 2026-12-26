@@ -56,3 +56,11 @@ it('puts simple values in the body Fortnox expects', function () {
             ['NoxFinansInvoice' => ['PausedUntilDate' => '2026-03-31']],
         ]);
 });
+
+it('downloads the contents of a file', function () {
+    Http::fake(['*/3/archive/f1' => Http::response('from archive'), '*/3/inbox/f1' => Http::response('from inbox'), '*/3/archive?fileid=f1' => Http::response('attached')]);
+
+    expect(fortnox()->archive()->download('f1'))->toBe('from archive')
+        ->and(fortnox()->inbox()->download('f1'))->toBe('from inbox')
+        ->and(fortnox()->archive()->downloadAttachment('f1'))->toBe('attached');
+});
