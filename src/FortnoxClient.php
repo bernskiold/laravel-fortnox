@@ -56,6 +56,6 @@ class FortnoxClient
         return $this->request
             ->delete($endpoint, $data)
             ->throw()
-            ->ok();
+            ->successful();
     }
 }
