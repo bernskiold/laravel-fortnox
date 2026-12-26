@@ -4,7 +4,6 @@ namespace BernskioldMedia\Fortnox;
 
 use BernskioldMedia\Fortnox\Commands\ListenForEvents;
 use BernskioldMedia\Fortnox\Commands\RefreshFortnoxAccessToken;
-use BernskioldMedia\Fortnox\Contracts\TokenStorage;
 use BernskioldMedia\Fortnox\Exceptions\InvalidConfiguration;
 use BernskioldMedia\Fortnox\Socialite\FortnoxSocialiteProvider;
 
@@ -60,21 +59,8 @@ class FortnoxServiceProvider extends PackageServiceProvider
         $this->app->bind(FortnoxClient::class, function () {
             $this->protectAgainstInvalidConfiguration(config('fortnox'));
 
-            /**
-             * @var TokenStorage $tokenStorage
-             */
-            $tokenStorage = app(config('fortnox.storage_provider'));
-            $storedToken = $tokenStorage->getToken();
-
-            // Auto-refresh token if expired or expiring soon
-            if ($storedToken && now()->addMinutes(5)->greaterThan($storedToken->expiresAt)) {
-                $newToken = FortnoxSocialiteProvider::resolve()->refreshToken($storedToken->refreshToken);
-                $tokenStorage->storeToken($newToken);
-                $storedToken = $tokenStorage->getToken();
-            }
-
             return (new FortnoxClient(
-                accessToken: $storedToken->token,
+                accessToken: app(TokenRefresher::class)->validToken()->token,
                 baseUrl: config('fortnox.base_url'),
             ));
         });

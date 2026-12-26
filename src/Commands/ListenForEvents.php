@@ -5,8 +5,8 @@ namespace BernskioldMedia\Fortnox\Commands;
 use function app;
 
 use BernskioldMedia\Fortnox\Contracts\EventOffsetStorage;
-use BernskioldMedia\Fortnox\Contracts\TokenStorage;
 use BernskioldMedia\Fortnox\Enums\EventTopic;
+use BernskioldMedia\Fortnox\TokenRefresher;
 use BernskioldMedia\Fortnox\WebSocket\EventConnection;
 use BernskioldMedia\Fortnox\WebSocket\EventFactory;
 
@@ -104,7 +104,7 @@ class ListenForEvents extends Command
         app()->forgetScopedInstances();
 
         try {
-            $token = $this->accessToken();
+            $token = app(TokenRefresher::class)->validToken()?->token;
         } catch (Throwable $e) {
             report($e);
             $token = null;
@@ -250,23 +250,5 @@ class ListenForEvents extends Command
     protected function offsets(): EventOffsetStorage
     {
         return app(config('fortnox.events.offset_storage'));
-    }
-
-    /**
-     * The scheduler renews the token before it expires. It is only renewed
-     * here when that did not happen, as renewing twice at once breaks it.
-     */
-    protected function accessToken(): ?string
-    {
-        /**
-         * @var TokenStorage $storage
-         */
-        $storage = app(config('fortnox.storage_provider'));
-
-        if ($storage->getToken()?->expiresAt->isPast()) {
-            $this->callSilently(RefreshFortnoxAccessToken::class);
-        }
-
-        return $storage->getToken()?->token;
     }
 }
