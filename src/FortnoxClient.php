@@ -13,6 +13,8 @@ use Illuminate\Support\Str;
  * Endpoints are relative to the base URL, such as "customers/1". The ones that
  * start with "/api/" are relative to its host, because Fortnox keeps its newer
  * APIs outside "/3/".
+ *
+ * An answer is an object, a list of objects, or null when Fortnox sends no content.
  */
 class FortnoxClient
 {
@@ -28,7 +30,7 @@ class FortnoxClient
             ->baseUrl($this->baseUrl);
     }
 
-    public function get(string $endpoint, array $query = []): object|array|null
+    public function get(string $endpoint, array $query = []): mixed
     {
         return $this->send('GET', $endpoint, $query)->object();
     }
@@ -41,26 +43,17 @@ class FortnoxClient
         return $this->send('GET', $endpoint, $query)->body();
     }
 
-    /**
-     * Null when Fortnox answers without content.
-     */
-    public function post(string $endpoint, array $data = [], array $query = []): object|array|null
+    public function post(string $endpoint, array $data = [], array $query = []): mixed
     {
         return $this->send('POST', $endpoint, $query, ['json' => $data])->object();
     }
 
-    /**
-     * Null when Fortnox answers without content.
-     */
-    public function put(string $endpoint, array|string $data = [], array $query = [], array $headers = []): object|array|null
+    public function put(string $endpoint, array|string $data = [], array $query = [], array $headers = []): mixed
     {
         return $this->send('PUT', $endpoint, $query, ['json' => $data], $headers)->object();
     }
 
-    /**
-     * Null when Fortnox answers without content.
-     */
-    public function patch(string $endpoint, array $data = [], array $query = [], array $headers = []): object|array|null
+    public function patch(string $endpoint, array $data = [], array $query = [], array $headers = []): mixed
     {
         return $this->send('PATCH', $endpoint, $query, ['json' => $data], $headers)->object();
     }
@@ -75,7 +68,7 @@ class FortnoxClient
      *
      * @param  array<string, string>  $fields
      */
-    public function upload(string $endpoint, string $contents, string $filename, array $query = [], array $fields = [], string $method = 'POST'): object|array|null
+    public function upload(string $endpoint, string $contents, string $filename, array $query = [], array $fields = [], string $method = 'POST'): mixed
     {
         $parts = [['name' => 'file', 'contents' => $contents, 'filename' => $filename]];
 
