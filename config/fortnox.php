@@ -22,6 +22,12 @@ return [
     'base_url' => env('FORTNOX_BASE_URL', 'https://api.fortnox.se/3/'),
 
     /**
+     * Fortnox offers invoices, offers and orders in two versions.
+     * Set this to true to use version 2 of all of them.
+     */
+    'use_version_2' => env('FORTNOX_USE_VERSION_2', false),
+
+    /**
      * The OAuth base URL for Fortnox. This is used for the OAuth flow.
      */
     'oauth_base_url' => env('FORTNOX_OAUTH_BASE_URL', 'https://apps.fortnox.se/oauth-v1'),

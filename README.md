@@ -87,7 +87,7 @@ Fortnox::orders()->notInvoiced()->from(now()->subMonth())->search('customernumbe
 ```
 
 `print()` and `preview()` return the PDF as a string. Invoices, offers and orders have a second version in
-Fortnox, which you reach with `v2()`, such as `Fortnox::invoices()->v2()->get(1)`.
+Fortnox. Set `FORTNOX_USE_VERSION_2=true` in your `.env` file to use version 2 of all of them.
 
 ### Resources
 

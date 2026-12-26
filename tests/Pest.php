@@ -39,6 +39,7 @@ function expectOperations(string $area, array $calls): void
         $covered[] = $operation;
         $answer = $answers[$operation];
 
+        config()->set('fortnox.use_version_2', str_contains($operation, '-v2'));
         Http::swap(new Factory());
         Http::fake(['*' => Http::response($answer, $answer === null ? 204 : 200)]);
         $result = $call(fortnox(), $data);
