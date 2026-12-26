@@ -6,6 +6,6 @@ trait Deleteable
 {
     public function delete(int|string $id): bool
     {
-        return $this->client->delete($this->getEndpoint()."/$id");
+        return $this->client->delete($this->path($id));
     }
 }
