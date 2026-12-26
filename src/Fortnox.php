@@ -5,25 +5,39 @@ namespace BernskioldMedia\Fortnox;
 use BernskioldMedia\Fortnox\Resources\AbsenceTransaction;
 use BernskioldMedia\Fortnox\Resources\Account;
 use BernskioldMedia\Fortnox\Resources\AccountChart;
+use BernskioldMedia\Fortnox\Resources\Article;
+use BernskioldMedia\Fortnox\Resources\ArticleFileConnection;
+use BernskioldMedia\Fortnox\Resources\ArticleUrlConnection;
 use BernskioldMedia\Fortnox\Resources\Contract;
 use BernskioldMedia\Fortnox\Resources\ContractAccrual;
 use BernskioldMedia\Fortnox\Resources\ContractTemplate;
+use BernskioldMedia\Fortnox\Resources\CostCenter;
+use BernskioldMedia\Fortnox\Resources\Currency;
 use BernskioldMedia\Fortnox\Resources\Customer;
 use BernskioldMedia\Fortnox\Resources\CustomerReference;
 use BernskioldMedia\Fortnox\Resources\FinancialYear;
 use BernskioldMedia\Fortnox\Resources\Invoice;
 use BernskioldMedia\Fortnox\Resources\InvoiceAccrual;
 use BernskioldMedia\Fortnox\Resources\InvoicePayment;
+use BernskioldMedia\Fortnox\Resources\Label;
+use BernskioldMedia\Fortnox\Resources\ModeOfPayment;
 use BernskioldMedia\Fortnox\Resources\NoxFinansInvoice;
 use BernskioldMedia\Fortnox\Resources\Offer;
 use BernskioldMedia\Fortnox\Resources\Order;
+use BernskioldMedia\Fortnox\Resources\Price;
+use BernskioldMedia\Fortnox\Resources\PriceList;
+use BernskioldMedia\Fortnox\Resources\PrintTemplate;
 use BernskioldMedia\Fortnox\Resources\Project;
 use BernskioldMedia\Fortnox\Resources\Sie;
 use BernskioldMedia\Fortnox\Resources\Supplier;
 use BernskioldMedia\Fortnox\Resources\SupplierInvoice;
 use BernskioldMedia\Fortnox\Resources\SupplierInvoicePayment;
 use BernskioldMedia\Fortnox\Resources\TaxReduction;
+use BernskioldMedia\Fortnox\Resources\TermsOfDelivery;
+use BernskioldMedia\Fortnox\Resources\TermsOfPayment;
+use BernskioldMedia\Fortnox\Resources\Unit;
 use BernskioldMedia\Fortnox\Resources\Voucher;
+use BernskioldMedia\Fortnox\Resources\WayOfDelivery;
 
 class Fortnox
 {
@@ -47,6 +61,21 @@ class Fortnox
         return new AccountChart($this->client);
     }
 
+    public function articles(): Article
+    {
+        return new Article($this->client);
+    }
+
+    public function articleFileConnections(): ArticleFileConnection
+    {
+        return new ArticleFileConnection($this->client);
+    }
+
+    public function articleUrlConnections(): ArticleUrlConnection
+    {
+        return new ArticleUrlConnection($this->client);
+    }
+
     public function contracts(): Contract
     {
         return new Contract($this->client);
@@ -60,6 +89,16 @@ class Fortnox
     public function contractTemplates(): ContractTemplate
     {
         return new ContractTemplate($this->client);
+    }
+
+    public function costCenters(): CostCenter
+    {
+        return new CostCenter($this->client);
+    }
+
+    public function currencies(): Currency
+    {
+        return new Currency($this->client);
     }
 
     public function customers(): Customer
@@ -92,6 +131,16 @@ class Fortnox
         return new InvoicePayment($this->client);
     }
 
+    public function labels(): Label
+    {
+        return new Label($this->client);
+    }
+
+    public function modesOfPayments(): ModeOfPayment
+    {
+        return new ModeOfPayment($this->client);
+    }
+
     public function noxFinansInvoices(): NoxFinansInvoice
     {
         return new NoxFinansInvoice($this->client);
@@ -107,7 +156,27 @@ class Fortnox
         return new Order($this->client);
     }
 
+    public function prices(): Price
+    {
+        return new Price($this->client);
+    }
+
+    public function priceLists(): PriceList
+    {
+        return new PriceList($this->client);
+    }
+
+    public function printTemplates(): PrintTemplate
+    {
+        return new PrintTemplate($this->client);
+    }
+
     public function project(): Project
+    {
+        return new Project($this->client);
+    }
+
+    public function projects(): Project
     {
         return new Project($this->client);
     }
@@ -137,8 +206,28 @@ class Fortnox
         return new TaxReduction($this->client);
     }
 
+    public function termsOfDeliveries(): TermsOfDelivery
+    {
+        return new TermsOfDelivery($this->client);
+    }
+
+    public function termsOfPayments(): TermsOfPayment
+    {
+        return new TermsOfPayment($this->client);
+    }
+
+    public function units(): Unit
+    {
+        return new Unit($this->client);
+    }
+
     public function vouchers(): Voucher
     {
         return new Voucher($this->client);
+    }
+
+    public function wayOfDeliveries(): WayOfDelivery
+    {
+        return new WayOfDelivery($this->client);
     }
 }

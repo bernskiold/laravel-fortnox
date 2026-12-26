@@ -22,7 +22,7 @@ return [
     'base_url' => env('FORTNOX_BASE_URL', 'https://api.fortnox.se/3/'),
 
     /**
-     * Fortnox offers invoices, offers and orders in two versions.
+     * Fortnox offers articles, invoices, offers and orders in two versions.
      * This is the version to use for all of them: 1 or 2.
      */
     'version' => env('FORTNOX_VERSION', 2),

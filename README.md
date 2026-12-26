@@ -86,7 +86,7 @@ Filter a list before you fetch it. Use `search()` for a parameter that has no me
 Fortnox::orders()->notInvoiced()->from(now()->subMonth())->search('customernumber', '1')->page(2)->all();
 ```
 
-`print()` and `preview()` return the PDF as a string. Invoices, offers and orders have two versions in
+`print()` and `preview()` return the PDF as a string. Articles, invoices, offers and orders have two versions in
 Fortnox. The package uses version 2. Set `FORTNOX_VERSION=1` in your `.env` file to use version 1 of all of them.
 
 ### Resources
@@ -96,6 +96,7 @@ These are the methods of the facade, by area:
 | Area | Methods |
 | --- | --- |
 | Sales | `contractAccruals`, `contracts`, `contractTemplates`, `customerReferences`, `customers`, `invoiceAccruals`, `invoicePayments`, `invoices`, `noxFinansInvoices`, `offers`, `orders`, `taxReductions` |
+| Registers | `articleFileConnections`, `articles`, `articleUrlConnections`, `costCenters`, `currencies`, `labels`, `modesOfPayments`, `priceLists`, `prices`, `printTemplates`, `projects`, `termsOfDeliveries`, `termsOfPayments`, `units`, `wayOfDeliveries` |
 
 ### Changing the token storage
 

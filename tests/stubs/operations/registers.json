@@ -1,0 +1,384 @@
+{
+    "GET /3/articlefileconnections": {
+        "ArticleFileConnections": [
+            {
+                "Sample": true
+            }
+        ]
+    },
+    "POST /3/articlefileconnections": {
+        "ArticleFileConnection": {
+            "Sample": true
+        }
+    },
+    "DELETE /3/articlefileconnections/{FileId}": null,
+    "GET /3/articlefileconnections/{FileId}": {
+        "ArticleFileConnection": {
+            "Sample": true
+        }
+    },
+    "GET /3/articles": {
+        "Articles": [
+            {
+                "Sample": true
+            }
+        ]
+    },
+    "POST /3/articles": {
+        "Article": {
+            "Sample": true
+        }
+    },
+    "GET /3/articles-v2": {
+        "Articles": [
+            {
+                "Sample": true
+            }
+        ]
+    },
+    "POST /3/articles-v2": {
+        "Article": {
+            "Sample": true
+        }
+    },
+    "POST /3/articles-v2/calculatebundleprices": {
+        "Article": {
+            "Sample": true
+        }
+    },
+    "DELETE /3/articles-v2/{ArticleNumber}": null,
+    "GET /3/articles-v2/{ArticleNumber}": {
+        "Article": {
+            "Sample": true
+        }
+    },
+    "PUT /3/articles-v2/{ArticleNumber}": {
+        "Article": {
+            "Sample": true
+        }
+    },
+    "DELETE /3/articles/{ArticleNumber}": null,
+    "GET /3/articles/{ArticleNumber}": {
+        "Article": {
+            "Sample": true
+        }
+    },
+    "PUT /3/articles/{ArticleNumber}": {
+        "Article": {
+            "Sample": true
+        }
+    },
+    "GET /3/articleurlconnections": {
+        "ArticleUrlConnections": [
+            {
+                "Sample": true
+            }
+        ]
+    },
+    "POST /3/articleurlconnections": {
+        "ArticleUrlConnection": {
+            "Sample": true
+        }
+    },
+    "DELETE /3/articleurlconnections/{id}": null,
+    "GET /3/articleurlconnections/{id}": {
+        "ArticleUrlConnection": {
+            "Sample": true
+        }
+    },
+    "PUT /3/articleurlconnections/{id}": {
+        "ArticleUrlConnection": {
+            "Sample": true
+        }
+    },
+    "GET /3/costcenters": {
+        "CostCenters": [
+            {
+                "Sample": true
+            }
+        ]
+    },
+    "POST /3/costcenters": {
+        "CostCenter": {
+            "Sample": true
+        }
+    },
+    "DELETE /3/costcenters/{Code}": null,
+    "GET /3/costcenters/{Code}": {
+        "CostCenter": {
+            "Sample": true
+        }
+    },
+    "PUT /3/costcenters/{Code}": {
+        "CostCenter": {
+            "Sample": true
+        }
+    },
+    "GET /3/currencies": {
+        "Currencies": [
+            {
+                "Sample": true
+            }
+        ]
+    },
+    "POST /3/currencies": {
+        "Currency": {
+            "Sample": true
+        }
+    },
+    "DELETE /3/currencies/{Code}": null,
+    "GET /3/currencies/{Code}": {
+        "Currency": {
+            "Sample": true
+        }
+    },
+    "PUT /3/currencies/{Code}": {
+        "Currency": {
+            "Sample": true
+        }
+    },
+    "GET /3/labels": {
+        "Labels": [
+            {
+                "Sample": true
+            }
+        ]
+    },
+    "POST /3/labels": {
+        "Label": {
+            "Sample": true
+        }
+    },
+    "DELETE /3/labels/{Id}": null,
+    "PUT /3/labels/{Id}": {
+        "Label": {
+            "Sample": true
+        }
+    },
+    "GET /3/modesofpayments": {
+        "ModesOfPayments": [
+            {
+                "Sample": true
+            }
+        ]
+    },
+    "POST /3/modesofpayments": {
+        "ModeOfPayment": {
+            "Sample": true
+        }
+    },
+    "DELETE /3/modesofpayments/{Code}": null,
+    "GET /3/modesofpayments/{Code}": {
+        "ModeOfPayment": {
+            "Sample": true
+        }
+    },
+    "PUT /3/modesofpayments/{Code}": {
+        "ModeOfPayment": {
+            "Sample": true
+        }
+    },
+    "GET /3/pricelists": {
+        "PriceLists": [
+            {
+                "Sample": true
+            }
+        ]
+    },
+    "POST /3/pricelists": {
+        "PriceList": {
+            "Sample": true
+        }
+    },
+    "GET /3/pricelists/{Code}": {
+        "PriceList": {
+            "Sample": true
+        }
+    },
+    "PUT /3/pricelists/{Code}": {
+        "PriceList": {
+            "Sample": true
+        }
+    },
+    "GET /3/prices": {
+        "MetaInformation": {
+            "@TotalResources": 1,
+            "@TotalPages": 1,
+            "@CurrentPage": 1
+        },
+        "Prices": [
+            {
+                "Sample": true
+            }
+        ]
+    },
+    "POST /3/prices": {
+        "Price": {
+            "Sample": true
+        }
+    },
+    "GET /3/prices/sublist/{PriceList}/{ArticleNumber}": {
+        "MetaInformation": {
+            "@TotalResources": 1,
+            "@TotalPages": 1,
+            "@CurrentPage": 1
+        },
+        "Prices": [
+            {
+                "Sample": true
+            }
+        ]
+    },
+    "GET /3/prices/{PriceList}/{ArticleNumber}": {
+        "Price": {
+            "Sample": true
+        }
+    },
+    "PUT /3/prices/{PriceList}/{ArticleNumber}": {
+        "Price": {
+            "Sample": true
+        }
+    },
+    "DELETE /3/prices/{PriceList}/{ArticleNumber}/{FromQuantity}": null,
+    "GET /3/prices/{PriceList}/{ArticleNumber}/{FromQuantity}": {
+        "Price": {
+            "Sample": true
+        }
+    },
+    "PUT /3/prices/{PriceList}/{ArticleNumber}/{FromQuantity}": {
+        "Price": {
+            "Sample": true
+        }
+    },
+    "GET /3/printtemplates": {
+        "PrintTemplates": [
+            {
+                "Sample": true
+            }
+        ]
+    },
+    "GET /3/projects": {
+        "MetaInformation": {
+            "@TotalResources": 1,
+            "@TotalPages": 1,
+            "@CurrentPage": 1
+        },
+        "Projects": [
+            {
+                "Sample": true
+            }
+        ]
+    },
+    "POST /3/projects": {
+        "Project": {
+            "Sample": true
+        }
+    },
+    "DELETE /3/projects/{ProjectNumber}": null,
+    "GET /3/projects/{ProjectNumber}": {
+        "Project": {
+            "Sample": true
+        }
+    },
+    "PUT /3/projects/{ProjectNumber}": {
+        "Project": {
+            "Sample": true
+        }
+    },
+    "GET /3/termsofdeliveries": {
+        "TermsOfDeliveries": [
+            {
+                "Sample": true
+            }
+        ]
+    },
+    "POST /3/termsofdeliveries": {
+        "TermsOfDelivery": {
+            "Sample": true
+        }
+    },
+    "GET /3/termsofdeliveries/{Code}": {
+        "TermsOfDelivery": {
+            "Sample": true
+        }
+    },
+    "PUT /3/termsofdeliveries/{Code}": {
+        "TermsOfDelivery": {
+            "Sample": true
+        }
+    },
+    "GET /3/termsofpayments": {
+        "MetaInformation": {
+            "@TotalResources": 1,
+            "@TotalPages": 1,
+            "@CurrentPage": 1
+        },
+        "TermsOfPayments": [
+            {
+                "Sample": true
+            }
+        ]
+    },
+    "POST /3/termsofpayments": {
+        "TermsOfPayment": {
+            "Sample": true
+        }
+    },
+    "DELETE /3/termsofpayments/{Code}": null,
+    "GET /3/termsofpayments/{Code}": {
+        "TermsOfPayment": {
+            "Sample": true
+        }
+    },
+    "PUT /3/termsofpayments/{Code}": {
+        "TermsOfPayment": {
+            "Sample": true
+        }
+    },
+    "GET /3/units": {
+        "Units": [
+            {
+                "Sample": true
+            }
+        ]
+    },
+    "POST /3/units": {
+        "Unit": {
+            "Sample": true
+        }
+    },
+    "DELETE /3/units/{Code}": null,
+    "GET /3/units/{Code}": {
+        "Unit": {
+            "Sample": true
+        }
+    },
+    "PUT /3/units/{Code}": {
+        "Unit": {
+            "Sample": true
+        }
+    },
+    "GET /3/wayofdeliveries": {
+        "WayOfDeliveries": [
+            {
+                "Sample": true
+            }
+        ]
+    },
+    "POST /3/wayofdeliveries": {
+        "WayOfDelivery": {
+            "Sample": true
+        }
+    },
+    "DELETE /3/wayofdeliveries/{Code}": null,
+    "GET /3/wayofdeliveries/{Code}": {
+        "WayOfDelivery": {
+            "Sample": true
+        }
+    },
+    "PUT /3/wayofdeliveries/{Code}": {
+        "WayOfDelivery": {
+            "Sample": true
+        }
+    }
+}
