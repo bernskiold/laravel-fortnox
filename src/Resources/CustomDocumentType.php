@@ -3,7 +3,6 @@
 namespace BernskioldMedia\Fortnox\Resources;
 
 use BernskioldMedia\Fortnox\Contracts\Resources\Crud\Collectable;
-use BernskioldMedia\Fortnox\Contracts\Resources\Crud\Createable;
 use BernskioldMedia\Fortnox\Contracts\Resources\Crud\Retrievable;
 
 /**
@@ -13,7 +12,14 @@ class CustomDocumentType extends ApiResource
 {
     use Collectable;
     use Retrievable;
-    use Createable;
+
+    /**
+     * False when the type already exists.
+     */
+    public function create(array $data): bool
+    {
+        return $this->client->post($this->getEndpoint(), $data) === 1;
+    }
 
     protected function getEndpoint(): string
     {

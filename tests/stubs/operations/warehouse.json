@@ -33,7 +33,7 @@
             "Sample": true
         }
     ],
-    "POST /api/warehouse/documentdeliveries/custom/documenttypes-v1": 3,
+    "POST /api/warehouse/documentdeliveries/custom/documenttypes-v1": 1,
     "GET /api/warehouse/documentdeliveries/custom/documenttypes-v1/{type}": {
         "Sample": true
     },
@@ -190,21 +190,21 @@
     "PUT /api/warehouse/stocktaking-v1/{id}": {
         "Sample": true
     },
-    "POST /api/warehouse/stocktaking-v1/{id}/addrows": 3,
+    "POST /api/warehouse/stocktaking-v1/{id}/addrows": 1,
     "GET /api/warehouse/stocktaking-v1/{id}/candidates": [
         {
             "Sample": true
         }
     ],
     "PUT /api/warehouse/stocktaking-v1/{id}/release": null,
-    "DELETE /api/warehouse/stocktaking-v1/{id}/rows": 3,
+    "DELETE /api/warehouse/stocktaking-v1/{id}/rows": 1,
     "GET /api/warehouse/stocktaking-v1/{id}/rows": [
         {
             "Sample": true
         }
     ],
     "POST /api/warehouse/stocktaking-v1/{id}/rows": null,
-    "DELETE /api/warehouse/stocktaking-v1/{id}/rows/{rowId}": 3,
+    "DELETE /api/warehouse/stocktaking-v1/{id}/rows/{rowId}": 1,
     "PUT /api/warehouse/stocktaking-v1/{id}/void": null,
     "POST /api/warehouse/stocktransfer-v1": {
         "Sample": true
