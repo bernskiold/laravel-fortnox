@@ -122,6 +122,6 @@ class Invoice extends BaseResource
 
     protected function getEndpoint(): string
     {
-        return 'invoices'.$this->version;
+        return $this->versioned('invoices');
     }
 }

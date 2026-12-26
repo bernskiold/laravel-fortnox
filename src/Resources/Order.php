@@ -42,6 +42,6 @@ class Order extends BaseResource
 
     protected function getEndpoint(): string
     {
-        return 'orders'.$this->version;
+        return $this->versioned('orders');
     }
 }
