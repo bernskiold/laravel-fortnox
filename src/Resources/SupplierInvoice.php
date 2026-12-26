@@ -8,6 +8,7 @@ use BernskioldMedia\Fortnox\Contracts\Resources\Crud\Readable;
 use BernskioldMedia\Fortnox\Contracts\Resources\Crud\Updateable;
 use BernskioldMedia\Fortnox\Contracts\Resources\Filters\FiltersDates;
 use BernskioldMedia\Fortnox\Contracts\Resources\Filters\FiltersFilter;
+use BernskioldMedia\Fortnox\Responses\ListResponse;
 
 class SupplierInvoice extends BaseResource
 {
@@ -84,6 +85,21 @@ class SupplierInvoice extends BaseResource
     public function approveBookkeep(int $id): object
     {
         return $this->client->put($this->getEndpoint()."/$id/approvalbookkeep");
+    }
+
+    public function comments(int|string $id): ListResponse
+    {
+        return new ListResponse($this->client->get($this->path($id, 'commentlog')), 'SupplierInvoiceCommentLog');
+    }
+
+    public function addComment(int|string $id, string $comment): object
+    {
+        return $this->client->post($this->path($id, 'commentlog'), ['SupplierInvoiceCommentLog' => ['Comment' => $comment]])->SupplierInvoiceCommentLog;
+    }
+
+    public function deleteComment(int|string $id, int|string $commentId): bool
+    {
+        return $this->client->delete($this->path($id, 'commentlog', $commentId));
     }
 
     protected function getEndpoint(): string

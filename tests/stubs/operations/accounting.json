@@ -1,0 +1,483 @@
+{
+    "GET /3/accountcharts": {
+        "AccountCharts": [
+            {
+                "Sample": true
+            }
+        ]
+    },
+    "GET /3/accounts": {
+        "Accounts": [
+            {
+                "Sample": true
+            }
+        ],
+        "MetaInformation": {
+            "@TotalResources": 1,
+            "@TotalPages": 1,
+            "@CurrentPage": 1
+        }
+    },
+    "POST /3/accounts": {
+        "Account": {
+            "Sample": true
+        }
+    },
+    "DELETE /3/accounts/{Number}": null,
+    "GET /3/accounts/{Number}": {
+        "Account": {
+            "Sample": true
+        }
+    },
+    "PUT /3/accounts/{Number}": {
+        "Account": {
+            "Sample": true
+        }
+    },
+    "GET /3/assetfileconnections": {
+        "AssetFileConnections": [
+            {
+                "Sample": true
+            }
+        ]
+    },
+    "POST /3/assetfileconnections": {
+        "Sample": true
+    },
+    "DELETE /3/assetfileconnections/{FileId}": null,
+    "GET /3/assets": {
+        "Assets": [
+            {
+                "Sample": true
+            }
+        ],
+        "MetaInformation": {
+            "@TotalResources": 1,
+            "@TotalPages": 1,
+            "@CurrentPage": 1
+        }
+    },
+    "POST /3/assets": {
+        "Assets": {
+            "Sample": true
+        }
+    },
+    "PUT /3/assets/changeob/{Id}": {
+        "Assets": {
+            "Sample": true
+        }
+    },
+    "POST /3/assets/depreciate": {
+        "AssetsDepreciation": [
+            {
+                "Sample": true
+            }
+        ]
+    },
+    "GET /3/assets/depreciations/{ToDate}": {
+        "Assets": [
+            {
+                "Sample": true
+            }
+        ],
+        "MetaInformation": {
+            "@TotalResources": 1,
+            "@TotalPages": 1,
+            "@CurrentPage": 1
+        }
+    },
+    "PUT /3/assets/scrap/{Id}": {
+        "Assets": {
+            "Sample": true
+        }
+    },
+    "PUT /3/assets/sell/{Id}": {
+        "Assets": {
+            "Sample": true
+        }
+    },
+    "GET /3/assets/types": {
+        "MetaInformation": {
+            "@TotalResources": 1,
+            "@TotalPages": 1,
+            "@CurrentPage": 1
+        },
+        "Types": [
+            {
+                "Sample": true
+            }
+        ]
+    },
+    "POST /3/assets/types": {
+        "Type": {
+            "Sample": true
+        }
+    },
+    "DELETE /3/assets/types/{id}": null,
+    "GET /3/assets/types/{id}": {
+        "Type": {
+            "Sample": true
+        }
+    },
+    "PUT /3/assets/types/{id}": {
+        "Type": {
+            "Sample": true
+        }
+    },
+    "PUT /3/assets/writedown/{Id}": {
+        "Assets": {
+            "Sample": true
+        }
+    },
+    "PUT /3/assets/writeup/{Id}": {
+        "Assets": {
+            "Sample": true
+        }
+    },
+    "DELETE /3/assets/{Id}": null,
+    "GET /3/assets/{Id}": {
+        "Assets": {
+            "Sample": true
+        }
+    },
+    "PUT /3/assets/{Id}": {
+        "Assets": {
+            "Sample": true
+        }
+    },
+    "GET /3/financialyears": {
+        "FinancialYears": [
+            {
+                "Sample": true
+            }
+        ],
+        "MetaInformation": {
+            "@TotalResources": 1,
+            "@TotalPages": 1,
+            "@CurrentPage": 1
+        }
+    },
+    "POST /3/financialyears": {
+        "FinancialYear": {
+            "Sample": true
+        }
+    },
+    "GET /3/financialyears/{Id}": {
+        "FinancialYear": {
+            "Sample": true
+        }
+    },
+    "GET /3/predefinedaccounts": {
+        "PreDefinedAccounts": [
+            {
+                "Sample": true
+            }
+        ]
+    },
+    "GET /3/predefinedaccounts/{name}": {
+        "PreDefinedAccount": {
+            "Sample": true
+        }
+    },
+    "PUT /3/predefinedaccounts/{name}": {
+        "PreDefinedAccount": {
+            "Sample": true
+        }
+    },
+    "GET /3/predefinedvoucherseries": {
+        "PreDefinedVoucherSeriesCollection": [
+            {
+                "Sample": true
+            }
+        ]
+    },
+    "GET /3/predefinedvoucherseries/{Name}": {
+        "PreDefinedVoucherSeries": {
+            "Sample": true
+        }
+    },
+    "PUT /3/predefinedvoucherseries/{Name}": {
+        "PreDefinedVoucherSeries": {
+            "Sample": true
+        }
+    },
+    "GET /3/sie/{Type}": "file contents",
+    "GET /3/supplierinvoiceaccruals": {
+        "MetaInformation": {
+            "@TotalResources": 1,
+            "@TotalPages": 1,
+            "@CurrentPage": 1
+        },
+        "SupplierInvoiceAccruals": [
+            {
+                "Sample": true
+            }
+        ]
+    },
+    "POST /3/supplierinvoiceaccruals": {
+        "SupplierInvoiceAccrual": {
+            "Sample": true
+        }
+    },
+    "DELETE /3/supplierinvoiceaccruals/{SupplierInvoiceNumber}": null,
+    "GET /3/supplierinvoiceaccruals/{SupplierInvoiceNumber}": {
+        "SupplierInvoiceAccrual": {
+            "Sample": true
+        }
+    },
+    "PUT /3/supplierinvoiceaccruals/{SupplierInvoiceNumber}": {
+        "SupplierInvoiceAccrual": {
+            "Sample": true
+        }
+    },
+    "POST /3/supplierinvoiceexternalurlconnections": {
+        "SupplierInvoiceExternalURLConnection": {
+            "Sample": true
+        }
+    },
+    "DELETE /3/supplierinvoiceexternalurlconnections/{Id}": null,
+    "GET /3/supplierinvoiceexternalurlconnections/{Id}": {
+        "SupplierInvoiceExternalURLConnection": {
+            "Sample": true
+        }
+    },
+    "PUT /3/supplierinvoiceexternalurlconnections/{Id}": {
+        "SupplierInvoiceExternalURLConnection": {
+            "Sample": true
+        }
+    },
+    "GET /3/supplierinvoicefileconnections": {
+        "SupplierInvoiceFileConnections": [
+            {
+                "Sample": true
+            }
+        ]
+    },
+    "POST /3/supplierinvoicefileconnections": {
+        "SupplierInvoiceFileConnection": {
+            "Sample": true
+        }
+    },
+    "DELETE /3/supplierinvoicefileconnections/{FileId}": null,
+    "GET /3/supplierinvoicefileconnections/{FileId}": {
+        "SupplierInvoiceFileConnection": {
+            "Sample": true
+        }
+    },
+    "GET /3/supplierinvoicepayments": {
+        "MetaInformation": {
+            "@TotalResources": 1,
+            "@TotalPages": 1,
+            "@CurrentPage": 1
+        },
+        "SupplierInvoicePayments": [
+            {
+                "Sample": true
+            }
+        ]
+    },
+    "POST /3/supplierinvoicepayments": {
+        "SupplierInvoicePayment": {
+            "Sample": true
+        }
+    },
+    "DELETE /3/supplierinvoicepayments/{Number}": null,
+    "GET /3/supplierinvoicepayments/{Number}": {
+        "SupplierInvoicePayment": {
+            "Sample": true
+        }
+    },
+    "PUT /3/supplierinvoicepayments/{Number}": {
+        "SupplierInvoicePayment": {
+            "Sample": true
+        }
+    },
+    "PUT /3/supplierinvoicepayments/{Number}/bookkeep": {
+        "SupplierInvoicePayment": {
+            "Sample": true
+        }
+    },
+    "GET /3/supplierinvoices": {
+        "MetaInformation": {
+            "@TotalResources": 1,
+            "@TotalPages": 1,
+            "@CurrentPage": 1
+        },
+        "SupplierInvoices": [
+            {
+                "Sample": true
+            }
+        ]
+    },
+    "POST /3/supplierinvoices": {
+        "SupplierInvoice": {
+            "Sample": true
+        }
+    },
+    "GET /3/supplierinvoices/{GivenNumber}": {
+        "SupplierInvoice": {
+            "Sample": true
+        }
+    },
+    "PUT /3/supplierinvoices/{GivenNumber}": {
+        "SupplierInvoice": {
+            "Sample": true
+        }
+    },
+    "PUT /3/supplierinvoices/{GivenNumber}/approvalbookkeep": {
+        "SupplierInvoice": {
+            "Sample": true
+        }
+    },
+    "PUT /3/supplierinvoices/{GivenNumber}/approvalpayment": {
+        "SupplierInvoice": {
+            "Sample": true
+        }
+    },
+    "PUT /3/supplierinvoices/{GivenNumber}/bookkeep": {
+        "SupplierInvoice": {
+            "Sample": true
+        }
+    },
+    "PUT /3/supplierinvoices/{GivenNumber}/cancel": {
+        "SupplierInvoice": {
+            "Sample": true
+        }
+    },
+    "GET /3/supplierinvoices/{GivenNumber}/commentlog": {
+        "SupplierInvoiceCommentLog": [
+            {
+                "Sample": true
+            }
+        ]
+    },
+    "POST /3/supplierinvoices/{GivenNumber}/commentlog": {
+        "SupplierInvoiceCommentLog": {
+            "Sample": true
+        }
+    },
+    "DELETE /3/supplierinvoices/{GivenNumber}/commentlog/{Id}": null,
+    "PUT /3/supplierinvoices/{GivenNumber}/credit": {
+        "SupplierInvoice": {
+            "Sample": true
+        }
+    },
+    "GET /3/suppliers": {
+        "MetaInformation": {
+            "@TotalResources": 1,
+            "@TotalPages": 1,
+            "@CurrentPage": 1
+        },
+        "Suppliers": [
+            {
+                "Sample": true
+            }
+        ]
+    },
+    "POST /3/suppliers": {
+        "Supplier": {
+            "Sample": true
+        }
+    },
+    "GET /3/suppliers/{SupplierNumber}": {
+        "Supplier": {
+            "Sample": true
+        }
+    },
+    "PUT /3/suppliers/{SupplierNumber}": {
+        "Supplier": {
+            "Sample": true
+        }
+    },
+    "GET /3/voucherfileconnections": {
+        "VoucherFileConnections": [
+            {
+                "Sample": true
+            }
+        ]
+    },
+    "POST /3/voucherfileconnections": {
+        "VoucherFileConnection": {
+            "Sample": true
+        }
+    },
+    "DELETE /3/voucherfileconnections/{FileId}": null,
+    "GET /3/voucherfileconnections/{FileId}": {
+        "VoucherFileConnection": {
+            "Sample": true
+        }
+    },
+    "GET /3/vouchers": {
+        "MetaInformation": {
+            "@TotalResources": 1,
+            "@TotalPages": 1,
+            "@CurrentPage": 1
+        },
+        "Vouchers": [
+            {
+                "Sample": true
+            }
+        ]
+    },
+    "POST /3/vouchers": {
+        "Voucher": {
+            "Sample": true
+        }
+    },
+    "GET /3/vouchers/sublist": {
+        "MetaInformation": {
+            "@TotalResources": 1,
+            "@TotalPages": 1,
+            "@CurrentPage": 1
+        },
+        "Vouchers": [
+            {
+                "Sample": true
+            }
+        ]
+    },
+    "GET /3/vouchers/sublist/{VoucherSeries}": {
+        "MetaInformation": {
+            "@TotalResources": 1,
+            "@TotalPages": 1,
+            "@CurrentPage": 1
+        },
+        "Vouchers": [
+            {
+                "Sample": true
+            }
+        ]
+    },
+    "GET /3/vouchers/{VoucherSeries}/{VoucherNumber}": {
+        "Voucher": {
+            "Sample": true
+        }
+    },
+    "GET /3/voucherseries": {
+        "MetaInformation": {
+            "@TotalResources": 1,
+            "@TotalPages": 1,
+            "@CurrentPage": 1
+        },
+        "VoucherSeriesCollection": [
+            {
+                "Sample": true
+            }
+        ]
+    },
+    "POST /3/voucherseries": {
+        "VoucherSeries": {
+            "Sample": true
+        }
+    },
+    "GET /3/voucherseries/{Code}": {
+        "VoucherSeries": {
+            "Sample": true
+        }
+    },
+    "PUT /3/voucherseries/{Code}": {
+        "VoucherSeries": {
+            "Sample": true
+        }
+    }
+}

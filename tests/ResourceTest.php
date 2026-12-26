@@ -1,5 +1,6 @@
 <?php
 
+use Carbon\Carbon;
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\Http;
 
@@ -44,3 +45,14 @@ it('gets a voucher by its series and number', function (array $id) {
 
     expect(fortnox()->vouchers()->financialYear(3)->get(...$id)->VoucherNumber)->toBe(12);
 })->with([[['A', 12]], [['A/12']]]);
+
+it('puts simple values in the body Fortnox expects', function () {
+    Http::fake(['*/commentlog' => Http::response(['SupplierInvoiceCommentLog' => ['Id' => 'c1']], 201), '*/pause' => Http::response(['NoxFinansInvoice' => ['Status' => 'PAUSED']])]);
+
+    expect(fortnox()->supplierInvoices()->addComment(7, 'Godkänd')->Id)->toBe('c1')
+        ->and(fortnox()->noxFinansInvoices()->pause(7, Carbon::parse('2026-03-31 12:00'))->Status)->toBe('PAUSED')
+        ->and(Http::recorded()->map(fn (array $pair) => $pair[0]->data())->all())->toBe([
+            ['SupplierInvoiceCommentLog' => ['Comment' => 'Godkänd']],
+            ['NoxFinansInvoice' => ['PausedUntilDate' => '2026-03-31']],
+        ]);
+});
