@@ -104,25 +104,61 @@ Keep the listener running with a process monitor such as Supervisor:
 php artisan fortnox:listen
 ```
 
-The command dispatches a `FortnoxEventReceived` event for each change. The event only identifies the record, so fetch
-its current values from the API:
+The command dispatches an event for each change, such as `CustomerUpdated` or `InvoicePaymentBookkept`. Listen to the
+ones you need. An event only identifies the record, so fetch its current values from the API:
 
 ```php
-use BernskioldMedia\Fortnox\Enums\EventType;
-use BernskioldMedia\Fortnox\Events\FortnoxEventReceived;
+use BernskioldMedia\Fortnox\Events\CustomerUpdated;
 
-public function handle(FortnoxEventReceived $event): void
+class SyncCustomer
 {
-    match ($event->type) {
-        EventType::CustomerUpdated => SyncCustomer::dispatch($event->entityId),
-        EventType::InvoicePaymentBookkeep => MarkAsPaid::dispatch($event->payload->invoiceId),
-        default => null,
-    };
+    public function handle(CustomerUpdated $event): void
+    {
+        FetchCustomer::dispatch($event->entityId);
+    }
 }
 ```
 
-`$event->payload` holds the whole message, including the fields only some types have. A type that Fortnox adds later
-still dispatches an event, with `$event->type` set to null and the raw value in `$event->payload->type`.
+| Topic | Events in `BernskioldMedia\Fortnox\Events` |
+| --- | --- |
+| `articles` | `ArticleCreated`, `ArticleUpdated`, `ArticleDeleted` |
+| `bureau-activities` | `BureauActivityCreated`, `BureauActivityUpdated` |
+| `bureau-assignments` | `BureauAssignmentCreated`, `BureauAssignmentUpdated`, `BureauAssignmentDeleted` |
+| `cost-centers` | `CostCenterCreated`, `CostCenterUpdated`, `CostCenterDeleted` |
+| `currencies` | `CurrencyCreated`, `CurrencyUpdated`, `CurrencyDeleted` |
+| `customers` | `CustomerCreated`, `CustomerUpdated`, `CustomerDeleted` |
+| `financial-years` | `FinancialYearCreated`, `FinancialYearUpdated`, `FinancialYearDeleted`, `AccountCreated`, `AccountUpdated`, `AccountDeleted` |
+| `invoices` | `InvoiceCreated`, `InvoiceUpdated`, `InvoiceCancelled`, `InvoiceBookkept`, `InvoicePaymentBookkept`, `InvoicePaymentDeleted`, `ReminderSent` |
+| `messages` | `PushNotificationQueued` |
+| `offers` | `OfferCreated`, `OfferUpdated`, `OfferCancelled` |
+| `orders` | `OrderCreated`, `OrderUpdated`, `OrderCancelled` |
+| `projects` | `ProjectCreated`, `ProjectUpdated`, `ProjectDeleted` |
+| `suppliers` | `SupplierCreated`, `SupplierUpdated`, `SupplierDeleted` |
+| `supplier-invoices` | `SupplierInvoiceCreated`, `SupplierInvoiceUpdated`, `SupplierInvoiceCancelled`, `SupplierInvoiceBookkept` |
+| `termsofdeliveries` | `TermOfDeliveryCreated`, `TermOfDeliveryUpdated`, `TermOfDeliveryDeleted` |
+| `termsofpayments` | `TermOfPaymentCreated`, `TermOfPaymentUpdated`, `TermOfPaymentDeleted` |
+| `vouchers` | `VoucherCreated`, `VoucherUpdated`, `VoucherDeleted` |
+| `warehouse-stockbalances` | `WarehouseStockBalanceChanged` |
+| `waysofdeliveries` | `WayOfDeliveryCreated`, `WayOfDeliveryUpdated`, `WayOfDeliveryDeleted` |
+
+Every event has `$entityId`, `$tenantId` and `$payload`, which is the whole message. Some have more, which are null if Fortnox
+leaves them out:
+
+| Events | Extra properties |
+| --- | --- |
+| `Account*` | `$year`, `$id` |
+| `Voucher*` | `$year`, `$series`, `$id` |
+| `InvoicePayment*` | `$invoiceId`, and `$fullyPaid` when bookkept |
+
+A type that Fortnox adds later dispatches an `UnknownEvent`, with the type in `$event->payload->type`.
+
+To handle all events in one place, use a wildcard:
+
+```php
+Event::listen('BernskioldMedia\Fortnox\Events\*', function (string $name, array $data) {
+    [$event] = $data;
+});
+```
 
 Keep listeners fast by queueing the work, because the command handles one event at a time. An event can arrive more than
 once. If a listener throws an exception, the command reconnects and Fortnox sends the event again.

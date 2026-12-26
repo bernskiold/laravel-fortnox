@@ -4,9 +4,14 @@ use BernskioldMedia\Fortnox\Commands\ListenForEvents;
 use BernskioldMedia\Fortnox\Contracts\EventOffsetStorage;
 use BernskioldMedia\Fortnox\Data\StoredToken;
 use BernskioldMedia\Fortnox\Enums\EventTopic;
-use BernskioldMedia\Fortnox\Enums\EventType;
-use BernskioldMedia\Fortnox\Events\FortnoxEventReceived;
+use BernskioldMedia\Fortnox\Events\AccountUpdated;
+use BernskioldMedia\Fortnox\Events\CustomerUpdated;
+use BernskioldMedia\Fortnox\Events\InvoicePaymentBookkept;
+use BernskioldMedia\Fortnox\Events\InvoicePaymentDeleted;
+use BernskioldMedia\Fortnox\Events\UnknownEvent;
+use BernskioldMedia\Fortnox\Events\VoucherCreated;
 use BernskioldMedia\Fortnox\OffsetStorage\CacheOffsetStorage;
+use BernskioldMedia\Fortnox\WebSocket\EventFactory;
 use GuzzleHttp\Psr7\HttpFactory;
 use GuzzleHttp\Psr7\Message;
 use Illuminate\Support\Facades\Cache;
@@ -103,37 +108,57 @@ it('signs in and continues each topic from where it was', function () {
     ])->and(ListenForEvents::isListening())->toBeTrue();
 });
 
-it('dispatches an event for every type Fortnox documents', function () {
+it('dispatches the matching event for every type Fortnox documents', function () {
     $stubs = array_map(fn (string $file) => eventStub(basename($file, '.json')), glob(__DIR__.'/stubs/events/*.json'));
     $events = [];
-    Event::listen(function (FortnoxEventReceived $event) use (&$events) {
-        $events[] = $event;
+    Event::listen('BernskioldMedia\Fortnox\Events\*', function (string $name, array $data) use (&$events) {
+        $events[] = $data[0];
     });
+    // Where our name is more than Fortnox's type in another case.
+    $renamed = [
+        'activity-created' => 'BureauActivityCreated',
+        'activity-updated' => 'BureauActivityUpdated',
+        'assignment-created' => 'BureauAssignmentCreated',
+        'assignment-updated' => 'BureauAssignmentUpdated',
+        'assignment-deleted' => 'BureauAssignmentDeleted',
+        'invoice-bookkeep' => 'InvoiceBookkept',
+        'invoicepayment-bookkeep' => 'InvoicePaymentBookkept',
+        'supplier-invoice-bookkeep' => 'SupplierInvoiceBookkept',
+        'offer-canceled' => 'OfferCancelled',
+        'send-push-notification-queued' => 'PushNotificationQueued',
+        'termsofpayments-created' => 'TermOfPaymentCreated',
+        'termsofpayments-updated' => 'TermOfPaymentUpdated',
+        'termsofpayments-deleted' => 'TermOfPaymentDeleted',
+        'waysofdeliveries-created' => 'WayOfDeliveryCreated',
+        'waysofdeliveries-updated' => 'WayOfDeliveryUpdated',
+        'waysofdeliveries-deleted' => 'WayOfDeliveryDeleted',
+    ];
 
     listenTo($stubs);
 
-    expect($events)->toHaveCount(count($stubs));
+    expect($events)->toHaveCount(count($stubs))->toHaveCount(count(EventFactory::EVENTS));
 
     foreach ($events as $index => $event) {
         $stub = $stubs[$index];
+        $type = preg_replace('/-v\d+$/', '', $stub['type']);
 
-        expect("{$event->type?->value}-v{$event->version}")->toBe($stub['type'])
-            ->and($event->topic?->value)->toBe($stub['topic'])
+        expect(strtolower(class_basename($event)))->toBe(strtolower($renamed[$type] ?? str_replace('-', '', $type)))
             ->and($event->entityId)->toBe($stub['entityId'])
             ->and($event->tenantId)->toBe('29302')
             ->and((array) $event->payload)->toBe($stub);
     }
 
-    // Nothing in the enums is without a stub.
-    expect(array_unique(array_map(fn ($event) => $event->type, $events), SORT_REGULAR))->toHaveCount(count(EventType::cases()))
-        ->and(array_unique(array_map(fn ($event) => $event->topic, $events), SORT_REGULAR))->toHaveCount(count(EventTopic::cases()));
+    expect(array_values(array_unique(array_column($stubs, 'topic'))))->toEqualCanonicalizing(array_column(EventTopic::cases(), 'value'));
 });
 
-it('gives the extra fields of a payment', function () {
-    $event = FortnoxEventReceived::fromMessage((object) eventStub('invoicepayment-bookkeep-v1'));
+it('gives the extra fields some events have', function () {
+    $event = fn (string $type, array $changes = []) => EventFactory::fromMessage((object) eventStub($type, $changes));
 
-    expect($event)->topic->toBe(EventTopic::Invoices)->type->toBe(EventType::InvoicePaymentBookkeep)
-        ->and($event->payload)->invoiceId->toBe('1204')->fullyPaid->toBeTrue();
+    expect($event('invoicepayment-bookkeep-v1', ['fullyPaid' => false]))->toBeInstanceOf(InvoicePaymentBookkept::class)->invoiceId->toBe('1204')->fullyPaid->toBeFalse()
+        ->and($event('invoicepayment-deleted-v1'))->toBeInstanceOf(InvoicePaymentDeleted::class)->invoiceId->toBe('1204')
+        ->and($event('account-updated-v1'))->toBeInstanceOf(AccountUpdated::class)->year->toBe(2026)->id->toBe('1930')
+        ->and($event('voucher-created-v1'))->toBeInstanceOf(VoucherCreated::class)->year->toBe(2026)->series->toBe('A')->id->toBe('17')
+        ->and(EventFactory::fromMessage((object) ['type' => 'invoicepayment-bookkeep-v1', 'entityId' => '9']))->invoiceId->toBeNull()->fullyPaid->toBeNull();
 });
 
 it('remembers the last event per topic', function () {
@@ -147,18 +172,17 @@ it('remembers the last event per topic', function () {
 });
 
 it('passes on a type it does not know', function () {
-    Event::fake([FortnoxEventReceived::class]);
+    Event::fake([UnknownEvent::class]);
 
-    listenTo([eventStub('customer-updated-v2', ['type' => 'customer-merged-v3', 'offset' => 'c9'])]);
+    listenTo([eventStub('customer-updated-v2', ['type' => 'customer-merged-v1', 'offset' => 'c9'])]);
 
-    Event::assertDispatched(FortnoxEventReceived::class, fn (FortnoxEventReceived $event) => $event->type === null
-        && $event->topic === EventTopic::Customers && $event->version === 3 && $event->payload->type === 'customer-merged-v3');
+    Event::assertDispatched(UnknownEvent::class, fn (UnknownEvent $event) => $event->payload->type === 'customer-merged-v1');
     expect($this->offsets->getOffsets())->toBe(['customers' => 'c9']);
 });
 
 it('leaves an event whose listener failed to be replayed', function () {
     Exceptions::fake();
-    Event::listen(fn (FortnoxEventReceived $event) => $event->entityId === '2' ? throw new RuntimeException('Queue is down') : null);
+    Event::listen(fn (CustomerUpdated $event) => $event->entityId === '2' ? throw new RuntimeException('Queue is down') : null);
 
     listenTo([
         eventStub('customer-updated-v2', ['entityId' => '1', 'offset' => 'c1']),

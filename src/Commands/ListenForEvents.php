@@ -7,8 +7,8 @@ use function app;
 use BernskioldMedia\Fortnox\Contracts\EventOffsetStorage;
 use BernskioldMedia\Fortnox\Contracts\TokenStorage;
 use BernskioldMedia\Fortnox\Enums\EventTopic;
-use BernskioldMedia\Fortnox\Events\FortnoxEventReceived;
 use BernskioldMedia\Fortnox\WebSocket\EventConnection;
+use BernskioldMedia\Fortnox\WebSocket\EventFactory;
 
 use function config;
 
@@ -22,8 +22,8 @@ use function report;
 use Throwable;
 
 /**
- * Keeps a WebSocket open to Fortnox and dispatches a FortnoxEventReceived for
- * each change. Runs until stopped, so a process monitor has to keep it alive.
+ * Keeps a WebSocket open to Fortnox and dispatches the matching event for
+ * each change, such as CustomerUpdated. Runs until stopped, so a process monitor has to keep it alive.
  */
 class ListenForEvents extends Command
 {
@@ -159,7 +159,7 @@ class ListenForEvents extends Command
 
     protected function dispatchEvent(object $message): void
     {
-        $event = FortnoxEventReceived::fromMessage($message);
+        $event = EventFactory::fromMessage($message);
         $type = $message->type ?? '';
         $offset = (string) ($message->offset ?? '');
 
