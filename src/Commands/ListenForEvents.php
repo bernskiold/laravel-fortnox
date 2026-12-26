@@ -37,6 +37,9 @@ class ListenForEvents extends Command
 
     protected const PING_SECONDS = 30;
 
+    /** How often an event is tried before it is skipped, so it does not block the ones after it. */
+    protected const MAX_ATTEMPTS = 5;
+
     protected $signature = 'fortnox:listen';
 
     protected $description = 'Listen for changes in Fortnox and dispatch an event for each.';
@@ -171,12 +174,39 @@ class ListenForEvents extends Command
             'offset' => $offset,
         ]);
 
-        event($event);
+        try {
+            event($event);
+        } catch (Throwable $e) {
+            // Without its offset stored, Fortnox sends the event again after a reconnect.
+            if ($offset === '' || $this->countAttempt($message->topic, $offset) < self::MAX_ATTEMPTS) {
+                throw $e;
+            }
 
-        // Stored last, so an event whose listener failed is replayed.
+            report($e);
+            $this->error("Skipped {$type} {$event->entityId} after ".self::MAX_ATTEMPTS.' attempts.');
+            $this->log('error', 'Fortnox event skipped, as its listener keeps failing.', [
+                'topic' => $message->topic,
+                'type' => $type,
+                'entity_id' => $event->entityId,
+                'offset' => $offset,
+                'error' => $e->getMessage(),
+            ]);
+        }
+
         if ($offset !== '') {
             $this->offsets()->storeOffset($message->topic, $offset);
         }
+    }
+
+    /**
+     * Counted in the cache, as the listener may restart between attempts.
+     */
+    protected function countAttempt(string $topic, string $offset): int
+    {
+        $key = "fortnox.event_attempts.{$topic}.{$offset}";
+        Cache::add($key, 0, now()->addDay());
+
+        return (int) Cache::increment($key);
     }
 
     protected function logProblem(string $message): void
