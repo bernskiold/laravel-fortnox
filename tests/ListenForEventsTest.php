@@ -81,12 +81,13 @@ function listenTo(array $messages, string $result = 'ok'): array
 /**
  * A message as Fortnox sends it, from tests/stubs/events.
  *
+ * @param  string  $name  The record and the type, such as "Customer/customer-updated-v2".
  * @param  array<string, mixed>  $changes
  * @return array<string, mixed>
  */
-function eventStub(string $type, array $changes = []): array
+function eventStub(string $name, array $changes = []): array
 {
-    return [...json_decode(file_get_contents(__DIR__."/stubs/events/{$type}.json"), true), ...$changes];
+    return [...json_decode(file_get_contents(__DIR__."/stubs/events/{$name}.json"), true), ...$changes];
 }
 
 beforeEach(function () {
@@ -109,7 +110,7 @@ it('signs in and continues each topic from where it was', function () {
 });
 
 it('dispatches the matching event for every type Fortnox documents', function () {
-    $stubs = array_map(fn (string $file) => eventStub(basename($file, '.json')), glob(__DIR__.'/stubs/events/*.json'));
+    $stubs = array_map(fn (string $file) => eventStub(basename(dirname($file)).'/'.basename($file, '.json')), glob(__DIR__.'/stubs/events/*/*.json'));
     $events = [];
     Event::listen('BernskioldMedia\Fortnox\Events\*', function (string $name, array $data) use (&$events) {
         $events[] = $data[0];
@@ -153,20 +154,20 @@ it('dispatches the matching event for every type Fortnox documents', function ()
 });
 
 it('gives the extra fields some events have', function () {
-    $event = fn (string $type, array $changes = []) => EventFactory::fromMessage((object) eventStub($type, $changes));
+    $event = fn (string $name, array $changes = []) => EventFactory::fromMessage((object) eventStub($name, $changes));
 
-    expect($event('invoicepayment-bookkeep-v1', ['fullyPaid' => false]))->toBeInstanceOf(InvoicePaymentBookkept::class)->invoiceId->toBe('1204')->fullyPaid->toBeFalse()
-        ->and($event('invoicepayment-deleted-v1'))->toBeInstanceOf(InvoicePaymentDeleted::class)->invoiceId->toBe('1204')
-        ->and($event('account-updated-v1'))->toBeInstanceOf(AccountUpdated::class)->year->toBe(2026)->id->toBe('1930')
-        ->and($event('voucher-created-v1'))->toBeInstanceOf(VoucherCreated::class)->year->toBe(2026)->series->toBe('A')->id->toBe('17')
+    expect($event('InvoicePayment/invoicepayment-bookkeep-v1', ['fullyPaid' => false]))->toBeInstanceOf(InvoicePaymentBookkept::class)->invoiceId->toBe('1204')->fullyPaid->toBeFalse()
+        ->and($event('InvoicePayment/invoicepayment-deleted-v1'))->toBeInstanceOf(InvoicePaymentDeleted::class)->invoiceId->toBe('1204')
+        ->and($event('Account/account-updated-v1'))->toBeInstanceOf(AccountUpdated::class)->year->toBe(2026)->id->toBe('1930')
+        ->and($event('Voucher/voucher-created-v1'))->toBeInstanceOf(VoucherCreated::class)->year->toBe(2026)->series->toBe('A')->id->toBe('17')
         ->and(EventFactory::fromMessage((object) ['type' => 'invoicepayment-bookkeep-v1', 'entityId' => '9']))->invoiceId->toBeNull()->fullyPaid->toBeNull();
 });
 
 it('remembers the last event per topic', function () {
     listenTo([
-        eventStub('customer-created-v1', ['offset' => 'c1']),
-        eventStub('customer-deleted-v1', ['offset' => 'c2']),
-        eventStub('project-updated-v1', ['offset' => 'p1']),
+        eventStub('Customer/customer-created-v1', ['offset' => 'c1']),
+        eventStub('Customer/customer-deleted-v1', ['offset' => 'c2']),
+        eventStub('Project/project-updated-v1', ['offset' => 'p1']),
     ]);
 
     expect($this->offsets->getOffsets())->toBe(['customers' => 'c2', 'projects' => 'p1']);
@@ -175,7 +176,7 @@ it('remembers the last event per topic', function () {
 it('passes on a type it does not know', function () {
     Event::fake([UnknownEvent::class]);
 
-    listenTo([eventStub('customer-updated-v2', ['type' => 'customer-merged-v1', 'offset' => 'c9'])]);
+    listenTo([eventStub('Customer/customer-updated-v2', ['type' => 'customer-merged-v1', 'offset' => 'c9'])]);
 
     Event::assertDispatched(UnknownEvent::class, fn (UnknownEvent $event) => $event->payload->type === 'customer-merged-v1');
     expect($this->offsets->getOffsets())->toBe(['customers' => 'c9']);
@@ -186,9 +187,9 @@ it('leaves an event whose listener failed to be replayed', function () {
     Event::listen(fn (CustomerUpdated $event) => $event->entityId === '2' ? throw new RuntimeException('Queue is down') : null);
 
     listenTo([
-        eventStub('customer-updated-v2', ['entityId' => '1', 'offset' => 'c1']),
-        eventStub('customer-updated-v2', ['entityId' => '2', 'offset' => 'c2']),
-        eventStub('customer-updated-v2', ['entityId' => '3', 'offset' => 'c3']),
+        eventStub('Customer/customer-updated-v2', ['entityId' => '1', 'offset' => 'c1']),
+        eventStub('Customer/customer-updated-v2', ['entityId' => '2', 'offset' => 'c2']),
+        eventStub('Customer/customer-updated-v2', ['entityId' => '3', 'offset' => 'c3']),
     ]);
 
     Exceptions::assertReported(fn (RuntimeException $e) => $e->getMessage() === 'Queue is down');
@@ -209,7 +210,7 @@ it('logs to the configured channel without secrets', function () {
     config()->set(['logging.channels.fortnox' => ['driver' => 'single', 'path' => $file], 'fortnox.log_channel' => 'fortnox']);
     Exceptions::fake();
 
-    listenTo([eventStub('customer-updated-v2', ['entityId' => '12', 'offset' => 'c1'])]);
+    listenTo([eventStub('Customer/customer-updated-v2', ['entityId' => '12', 'offset' => 'c1'])]);
     listenTo([], result: 'error');
 
     $log = file_get_contents($file);
@@ -232,7 +233,7 @@ it('keeps listening when the log channel fails', function () {
         }
     }])], 'fortnox.log_channel' => 'broken']);
 
-    listenTo([eventStub('customer-updated-v2', ['offset' => 'c1']), eventStub('customer-updated-v2', ['offset' => 'c2'])]);
+    listenTo([eventStub('Customer/customer-updated-v2', ['offset' => 'c1']), eventStub('Customer/customer-updated-v2', ['offset' => 'c2'])]);
 
     expect($this->offsets->getOffsets())->toBe(['customers' => 'c2'])
         ->and(ListenForEvents::isListening())->toBeTrue();
@@ -260,7 +261,7 @@ it('uses the configured offset storage', function () {
     $this->app->instance('test-offsets', $storage);
     config()->set('fortnox.events.offset_storage', 'test-offsets');
 
-    $commands = listenTo([eventStub('customer-updated-v2', ['entityId' => '1', 'offset' => 'c6'])]);
+    $commands = listenTo([eventStub('Customer/customer-updated-v2', ['entityId' => '1', 'offset' => 'c6'])]);
 
     expect($commands[1]['topics'][0])->toBe(['topic' => 'customers', 'offset' => 'c5'])
         ->and($storage->offsets)->toBe(['customers' => 'c6']);
