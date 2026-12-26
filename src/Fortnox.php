@@ -11,6 +11,9 @@ use BernskioldMedia\Fortnox\Resources\ArticleUrlConnection;
 use BernskioldMedia\Fortnox\Resources\Asset;
 use BernskioldMedia\Fortnox\Resources\AssetFileConnection;
 use BernskioldMedia\Fortnox\Resources\AssetType;
+use BernskioldMedia\Fortnox\Resources\AttendanceTransaction;
+use BernskioldMedia\Fortnox\Resources\CompanyInformation;
+use BernskioldMedia\Fortnox\Resources\CompanySettings;
 use BernskioldMedia\Fortnox\Resources\Contract;
 use BernskioldMedia\Fortnox\Resources\ContractAccrual;
 use BernskioldMedia\Fortnox\Resources\ContractTemplate;
@@ -18,11 +21,17 @@ use BernskioldMedia\Fortnox\Resources\CostCenter;
 use BernskioldMedia\Fortnox\Resources\Currency;
 use BernskioldMedia\Fortnox\Resources\Customer;
 use BernskioldMedia\Fortnox\Resources\CustomerReference;
+use BernskioldMedia\Fortnox\Resources\EmailSender;
+use BernskioldMedia\Fortnox\Resources\Employee;
+use BernskioldMedia\Fortnox\Resources\EuVatLimitRegulation;
+use BernskioldMedia\Fortnox\Resources\Expense;
 use BernskioldMedia\Fortnox\Resources\FinancialYear;
 use BernskioldMedia\Fortnox\Resources\Invoice;
 use BernskioldMedia\Fortnox\Resources\InvoiceAccrual;
 use BernskioldMedia\Fortnox\Resources\InvoicePayment;
 use BernskioldMedia\Fortnox\Resources\Label;
+use BernskioldMedia\Fortnox\Resources\LockedPeriod;
+use BernskioldMedia\Fortnox\Resources\Me;
 use BernskioldMedia\Fortnox\Resources\ModeOfPayment;
 use BernskioldMedia\Fortnox\Resources\NoxFinansInvoice;
 use BernskioldMedia\Fortnox\Resources\Offer;
@@ -33,6 +42,8 @@ use BernskioldMedia\Fortnox\Resources\Price;
 use BernskioldMedia\Fortnox\Resources\PriceList;
 use BernskioldMedia\Fortnox\Resources\PrintTemplate;
 use BernskioldMedia\Fortnox\Resources\Project;
+use BernskioldMedia\Fortnox\Resources\SalaryTransaction;
+use BernskioldMedia\Fortnox\Resources\ScheduleTime;
 use BernskioldMedia\Fortnox\Resources\Sie;
 use BernskioldMedia\Fortnox\Resources\Supplier;
 use BernskioldMedia\Fortnox\Resources\SupplierInvoice;
@@ -44,6 +55,7 @@ use BernskioldMedia\Fortnox\Resources\TaxReduction;
 use BernskioldMedia\Fortnox\Resources\TermsOfDelivery;
 use BernskioldMedia\Fortnox\Resources\TermsOfPayment;
 use BernskioldMedia\Fortnox\Resources\Unit;
+use BernskioldMedia\Fortnox\Resources\VacationDebtBasis;
 use BernskioldMedia\Fortnox\Resources\Voucher;
 use BernskioldMedia\Fortnox\Resources\VoucherFileConnection;
 use BernskioldMedia\Fortnox\Resources\VoucherSeries;
@@ -101,6 +113,21 @@ class Fortnox
         return new AssetType($this->client);
     }
 
+    public function attendanceTransactions(): AttendanceTransaction
+    {
+        return new AttendanceTransaction($this->client);
+    }
+
+    public function companyInformation(): CompanyInformation
+    {
+        return new CompanyInformation($this->client);
+    }
+
+    public function companySettings(): CompanySettings
+    {
+        return new CompanySettings($this->client);
+    }
+
     public function contracts(): Contract
     {
         return new Contract($this->client);
@@ -136,6 +163,26 @@ class Fortnox
         return new CustomerReference($this->client);
     }
 
+    public function emailSenders(): EmailSender
+    {
+        return new EmailSender($this->client);
+    }
+
+    public function employees(): Employee
+    {
+        return new Employee($this->client);
+    }
+
+    public function euVatLimitRegulation(): EuVatLimitRegulation
+    {
+        return new EuVatLimitRegulation($this->client);
+    }
+
+    public function expenses(): Expense
+    {
+        return new Expense($this->client);
+    }
+
     public function financialYears(): FinancialYear
     {
         return new FinancialYear($this->client);
@@ -159,6 +206,16 @@ class Fortnox
     public function labels(): Label
     {
         return new Label($this->client);
+    }
+
+    public function lockedPeriod(): LockedPeriod
+    {
+        return new LockedPeriod($this->client);
+    }
+
+    public function me(): Me
+    {
+        return new Me($this->client);
     }
 
     public function modesOfPayments(): ModeOfPayment
@@ -216,6 +273,16 @@ class Fortnox
         return new Project($this->client);
     }
 
+    public function salaryTransactions(): SalaryTransaction
+    {
+        return new SalaryTransaction($this->client);
+    }
+
+    public function scheduleTimes(): ScheduleTime
+    {
+        return new ScheduleTime($this->client);
+    }
+
     public function sie(): Sie
     {
         return new Sie($this->client);
@@ -269,6 +336,11 @@ class Fortnox
     public function units(): Unit
     {
         return new Unit($this->client);
+    }
+
+    public function vacationDebtBasis(): VacationDebtBasis
+    {
+        return new VacationDebtBasis($this->client);
     }
 
     public function vouchers(): Voucher

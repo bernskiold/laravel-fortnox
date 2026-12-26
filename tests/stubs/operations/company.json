@@ -1,0 +1,200 @@
+{
+    "GET /3/absencetransactions": {
+        "AbsenceTransactions": [
+            {
+                "Sample": true
+            }
+        ]
+    },
+    "POST /3/absencetransactions": {
+        "AbsenceTransaction": {
+            "Sample": true
+        }
+    },
+    "DELETE /3/absencetransactions/{id}": null,
+    "GET /3/absencetransactions/{id}": {
+        "AbsenceTransaction": {
+            "Sample": true
+        }
+    },
+    "PUT /3/absencetransactions/{id}": {
+        "AbsenceTransaction": {
+            "Sample": true
+        }
+    },
+    "GET /3/absencetransactions/{id}/{Date}/{Code}": {
+        "AbsenceTransactions": [
+            {
+                "Sample": true
+            }
+        ]
+    },
+    "GET /3/attendancetransactions": {
+        "AttendanceTransactions": [
+            {
+                "Sample": true
+            }
+        ]
+    },
+    "POST /3/attendancetransactions": {
+        "AttendanceTransaction": {
+            "Sample": true
+        }
+    },
+    "DELETE /3/attendancetransactions/{id}": null,
+    "GET /3/attendancetransactions/{id}": {
+        "AttendanceTransaction": {
+            "Sample": true
+        }
+    },
+    "PUT /3/attendancetransactions/{id}": {
+        "AttendanceTransaction": {
+            "Sample": true
+        }
+    },
+    "GET /3/attendancetransactions/{id}/{Date}/{Code}": {
+        "AttendanceTransactions": [
+            {
+                "Sample": true
+            }
+        ]
+    },
+    "GET /3/companyinformation": {
+        "CompanyInformation": {
+            "Sample": true
+        }
+    },
+    "GET /3/emailsenders": {
+        "EmailSenders": {
+            "Sample": true
+        },
+        "MetaInformation": {
+            "@TotalResources": 1,
+            "@TotalPages": 1,
+            "@CurrentPage": 1
+        }
+    },
+    "POST /3/emailsenders/trusted": {
+        "TrustedSender": {
+            "Sample": true
+        }
+    },
+    "DELETE /3/emailsenders/trusted/{Id}": null,
+    "GET /3/employees": {
+        "Employees": [
+            {
+                "Sample": true
+            }
+        ],
+        "MetaInformation": {
+            "@TotalResources": 1,
+            "@TotalPages": 1,
+            "@CurrentPage": 1
+        }
+    },
+    "POST /3/employees": {
+        "Employee": {
+            "Sample": true
+        }
+    },
+    "GET /3/employees/{EmployeeId}": {
+        "Employee": {
+            "Sample": true
+        }
+    },
+    "PUT /3/employees/{EmployeeId}": {
+        "Employee": {
+            "Sample": true
+        }
+    },
+    "GET /3/euvatlimitregulation": {
+        "EUVatLimitRegulation": {
+            "Sample": true
+        }
+    },
+    "GET /3/expenses": {
+        "Expenses": [
+            {
+                "Sample": true
+            }
+        ],
+        "MetaInformation": {
+            "@TotalResources": 1,
+            "@TotalPages": 1,
+            "@CurrentPage": 1
+        }
+    },
+    "POST /3/expenses": {
+        "Expense": {
+            "Sample": true
+        }
+    },
+    "GET /3/expenses/{ExpenseCode}": {
+        "Expense": {
+            "Sample": true
+        }
+    },
+    "GET /3/me": {
+        "Me": {
+            "Sample": true
+        }
+    },
+    "GET /3/salarytransactions": {
+        "MetaInformation": {
+            "@TotalResources": 1,
+            "@TotalPages": 1,
+            "@CurrentPage": 1
+        },
+        "SalaryTransactions": [
+            {
+                "Sample": true
+            }
+        ]
+    },
+    "POST /3/salarytransactions": {
+        "SalaryTransaction": {
+            "Sample": true
+        }
+    },
+    "DELETE /3/salarytransactions/{SalaryRow}": null,
+    "GET /3/salarytransactions/{SalaryRow}": {
+        "SalaryTransaction": {
+            "Sample": true
+        }
+    },
+    "PUT /3/salarytransactions/{SalaryRow}": {
+        "SalaryTransaction": {
+            "Sample": true
+        }
+    },
+    "GET /3/scheduletimes/{EmployeeId}/{Date}": {
+        "ScheduleTime": {
+            "Sample": true
+        }
+    },
+    "PUT /3/scheduletimes/{EmployeeId}/{Date}": {
+        "ScheduleTime": {
+            "Sample": true
+        }
+    },
+    "PUT /3/scheduletimes/{EmployeeId}/{Date}/resetday": {
+        "ScheduleTime": {
+            "Sample": true
+        }
+    },
+    "GET /3/settings/company": {
+        "CompanySettings": {
+            "Sample": true
+        }
+    },
+    "GET /3/settings/lockedperiod": {
+        "LockedPeriod": {
+            "Sample": true
+        }
+    },
+    "GET /3/vacationdebtbasis/{Year}/{Month}": {
+        "VacationDebtBasis": {
+            "Sample": true
+        }
+    }
+}
