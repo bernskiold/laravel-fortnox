@@ -11,6 +11,9 @@ use BernskioldMedia\Fortnox\Resources\ArticleUrlConnection;
 use BernskioldMedia\Fortnox\Resources\Asset;
 use BernskioldMedia\Fortnox\Resources\AssetFileConnection;
 use BernskioldMedia\Fortnox\Resources\AssetType;
+use BernskioldMedia\Fortnox\Resources\AttendanceTransaction;
+use BernskioldMedia\Fortnox\Resources\CompanyInformation;
+use BernskioldMedia\Fortnox\Resources\CompanySettings;
 use BernskioldMedia\Fortnox\Resources\Contract;
 use BernskioldMedia\Fortnox\Resources\ContractAccrual;
 use BernskioldMedia\Fortnox\Resources\ContractTemplate;
@@ -18,11 +21,17 @@ use BernskioldMedia\Fortnox\Resources\CostCenter;
 use BernskioldMedia\Fortnox\Resources\Currency;
 use BernskioldMedia\Fortnox\Resources\Customer;
 use BernskioldMedia\Fortnox\Resources\CustomerReference;
+use BernskioldMedia\Fortnox\Resources\EmailSender;
+use BernskioldMedia\Fortnox\Resources\Employee;
+use BernskioldMedia\Fortnox\Resources\EuVatLimitRegulation;
+use BernskioldMedia\Fortnox\Resources\Expense;
 use BernskioldMedia\Fortnox\Resources\FinancialYear;
 use BernskioldMedia\Fortnox\Resources\Invoice;
 use BernskioldMedia\Fortnox\Resources\InvoiceAccrual;
 use BernskioldMedia\Fortnox\Resources\InvoicePayment;
 use BernskioldMedia\Fortnox\Resources\Label;
+use BernskioldMedia\Fortnox\Resources\LockedPeriod;
+use BernskioldMedia\Fortnox\Resources\Me;
 use BernskioldMedia\Fortnox\Resources\ModeOfPayment;
 use BernskioldMedia\Fortnox\Resources\NoxFinansInvoice;
 use BernskioldMedia\Fortnox\Resources\Offer;
@@ -33,6 +42,8 @@ use BernskioldMedia\Fortnox\Resources\Price;
 use BernskioldMedia\Fortnox\Resources\PriceList;
 use BernskioldMedia\Fortnox\Resources\PrintTemplate;
 use BernskioldMedia\Fortnox\Resources\Project;
+use BernskioldMedia\Fortnox\Resources\SalaryTransaction;
+use BernskioldMedia\Fortnox\Resources\ScheduleTime;
 use BernskioldMedia\Fortnox\Resources\Sie;
 use BernskioldMedia\Fortnox\Resources\Supplier;
 use BernskioldMedia\Fortnox\Resources\SupplierInvoice;
@@ -44,6 +55,7 @@ use BernskioldMedia\Fortnox\Resources\TaxReduction;
 use BernskioldMedia\Fortnox\Resources\TermsOfDelivery;
 use BernskioldMedia\Fortnox\Resources\TermsOfPayment;
 use BernskioldMedia\Fortnox\Resources\Unit;
+use BernskioldMedia\Fortnox\Resources\VacationDebtBasis;
 use BernskioldMedia\Fortnox\Resources\Voucher;
 use BernskioldMedia\Fortnox\Resources\VoucherFileConnection;
 use BernskioldMedia\Fortnox\Resources\VoucherSeries;
@@ -60,6 +72,9 @@ use Illuminate\Support\Facades\Facade;
  * @method static Asset assets()
  * @method static AssetFileConnection assetFileConnections()
  * @method static AssetType assetTypes()
+ * @method static AttendanceTransaction attendanceTransactions()
+ * @method static CompanyInformation companyInformation()
+ * @method static CompanySettings companySettings()
  * @method static Contract contracts()
  * @method static ContractAccrual contractAccruals()
  * @method static ContractTemplate contractTemplates()
@@ -67,11 +82,17 @@ use Illuminate\Support\Facades\Facade;
  * @method static Currency currencies()
  * @method static Customer customers()
  * @method static CustomerReference customerReferences()
+ * @method static EmailSender emailSenders()
+ * @method static Employee employees()
+ * @method static EuVatLimitRegulation euVatLimitRegulation()
+ * @method static Expense expenses()
  * @method static FinancialYear financialYears()
  * @method static Invoice invoices()
  * @method static InvoiceAccrual invoiceAccruals()
  * @method static InvoicePayment invoicePayments()
  * @method static Label labels()
+ * @method static LockedPeriod lockedPeriod()
+ * @method static Me me()
  * @method static ModeOfPayment modesOfPayments()
  * @method static NoxFinansInvoice noxFinansInvoices()
  * @method static Offer offers()
@@ -83,6 +104,8 @@ use Illuminate\Support\Facades\Facade;
  * @method static PrintTemplate printTemplates()
  * @method static Project project()
  * @method static Project projects()
+ * @method static SalaryTransaction salaryTransactions()
+ * @method static ScheduleTime scheduleTimes()
  * @method static Sie sie()
  * @method static Supplier suppliers()
  * @method static SupplierInvoice supplierInvoices()
@@ -94,6 +117,7 @@ use Illuminate\Support\Facades\Facade;
  * @method static TermsOfDelivery termsOfDeliveries()
  * @method static TermsOfPayment termsOfPayments()
  * @method static Unit units()
+ * @method static VacationDebtBasis vacationDebtBasis()
  * @method static Voucher vouchers()
  * @method static VoucherFileConnection voucherFileConnections()
  * @method static VoucherSeries voucherSeries()
