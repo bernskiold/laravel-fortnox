@@ -4,12 +4,12 @@ use BernskioldMedia\Fortnox\Commands\ListenForEvents;
 use BernskioldMedia\Fortnox\Contracts\EventOffsetStorage;
 use BernskioldMedia\Fortnox\Data\StoredToken;
 use BernskioldMedia\Fortnox\Enums\EventTopic;
-use BernskioldMedia\Fortnox\Events\AccountUpdated;
-use BernskioldMedia\Fortnox\Events\CustomerUpdated;
-use BernskioldMedia\Fortnox\Events\InvoicePaymentBookkept;
-use BernskioldMedia\Fortnox\Events\InvoicePaymentDeleted;
+use BernskioldMedia\Fortnox\Events\Account\AccountUpdated;
+use BernskioldMedia\Fortnox\Events\Customer\CustomerUpdated;
+use BernskioldMedia\Fortnox\Events\InvoicePayment\InvoicePaymentBookkept;
+use BernskioldMedia\Fortnox\Events\InvoicePayment\InvoicePaymentDeleted;
 use BernskioldMedia\Fortnox\Events\UnknownEvent;
-use BernskioldMedia\Fortnox\Events\VoucherCreated;
+use BernskioldMedia\Fortnox\Events\Voucher\VoucherCreated;
 use BernskioldMedia\Fortnox\OffsetStorage\CacheOffsetStorage;
 use BernskioldMedia\Fortnox\WebSocket\EventFactory;
 use GuzzleHttp\Psr7\HttpFactory;
@@ -143,6 +143,7 @@ it('dispatches the matching event for every type Fortnox documents', function ()
         $type = preg_replace('/-v\d+$/', '', $stub['type']);
 
         expect(strtolower(class_basename($event)))->toBe(strtolower($renamed[$type] ?? str_replace('-', '', $type)))
+            ->and($event::class)->toMatch('/\\\\Events\\\\(\w+)\\\\\1[A-Z][a-z]+$/')
             ->and($event->entityId)->toBe($stub['entityId'])
             ->and($event->tenantId)->toBe('29302')
             ->and((array) $event->payload)->toBe($stub);

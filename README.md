@@ -108,7 +108,7 @@ The command dispatches an event for each change, such as `CustomerUpdated` or `I
 ones you need. An event only identifies the record, so fetch its current values from the API:
 
 ```php
-use BernskioldMedia\Fortnox\Events\CustomerUpdated;
+use BernskioldMedia\Fortnox\Events\Customer\CustomerUpdated;
 
 class SyncCustomer
 {
@@ -119,27 +119,29 @@ class SyncCustomer
 }
 ```
 
-| Topic | Events in `BernskioldMedia\Fortnox\Events` |
+Each record has its own namespace in `BernskioldMedia\Fortnox\Events`, such as `Customer` for `CustomerUpdated`:
+
+| Topic | Events |
 | --- | --- |
-| `articles` | `ArticleCreated`, `ArticleUpdated`, `ArticleDeleted` |
-| `bureau-activities` | `BureauActivityCreated`, `BureauActivityUpdated` |
-| `bureau-assignments` | `BureauAssignmentCreated`, `BureauAssignmentUpdated`, `BureauAssignmentDeleted` |
-| `cost-centers` | `CostCenterCreated`, `CostCenterUpdated`, `CostCenterDeleted` |
-| `currencies` | `CurrencyCreated`, `CurrencyUpdated`, `CurrencyDeleted` |
-| `customers` | `CustomerCreated`, `CustomerUpdated`, `CustomerDeleted` |
-| `financial-years` | `FinancialYearCreated`, `FinancialYearUpdated`, `FinancialYearDeleted`, `AccountCreated`, `AccountUpdated`, `AccountDeleted` |
-| `invoices` | `InvoiceCreated`, `InvoiceUpdated`, `InvoiceCancelled`, `InvoiceBookkept`, `InvoicePaymentBookkept`, `InvoicePaymentDeleted`, `ReminderSent` |
-| `messages` | `PushNotificationQueued` |
-| `offers` | `OfferCreated`, `OfferUpdated`, `OfferCancelled` |
-| `orders` | `OrderCreated`, `OrderUpdated`, `OrderCancelled` |
-| `projects` | `ProjectCreated`, `ProjectUpdated`, `ProjectDeleted` |
-| `suppliers` | `SupplierCreated`, `SupplierUpdated`, `SupplierDeleted` |
-| `supplier-invoices` | `SupplierInvoiceCreated`, `SupplierInvoiceUpdated`, `SupplierInvoiceCancelled`, `SupplierInvoiceBookkept` |
-| `termsofdeliveries` | `TermOfDeliveryCreated`, `TermOfDeliveryUpdated`, `TermOfDeliveryDeleted` |
-| `termsofpayments` | `TermOfPaymentCreated`, `TermOfPaymentUpdated`, `TermOfPaymentDeleted` |
-| `vouchers` | `VoucherCreated`, `VoucherUpdated`, `VoucherDeleted` |
-| `warehouse-stockbalances` | `WarehouseStockBalanceChanged` |
-| `waysofdeliveries` | `WayOfDeliveryCreated`, `WayOfDeliveryUpdated`, `WayOfDeliveryDeleted` |
+| `articles` | `Article\ArticleCreated`, `Article\ArticleUpdated`, `Article\ArticleDeleted` |
+| `bureau-activities` | `BureauActivity\BureauActivityCreated`, `BureauActivity\BureauActivityUpdated` |
+| `bureau-assignments` | `BureauAssignment\BureauAssignmentCreated`, `BureauAssignment\BureauAssignmentUpdated`, `BureauAssignment\BureauAssignmentDeleted` |
+| `cost-centers` | `CostCenter\CostCenterCreated`, `CostCenter\CostCenterUpdated`, `CostCenter\CostCenterDeleted` |
+| `currencies` | `Currency\CurrencyCreated`, `Currency\CurrencyUpdated`, `Currency\CurrencyDeleted` |
+| `customers` | `Customer\CustomerCreated`, `Customer\CustomerUpdated`, `Customer\CustomerDeleted` |
+| `financial-years` | `FinancialYear\FinancialYearCreated`, `FinancialYear\FinancialYearUpdated`, `FinancialYear\FinancialYearDeleted`, `Account\AccountCreated`, `Account\AccountUpdated`, `Account\AccountDeleted` |
+| `invoices` | `Invoice\InvoiceCreated`, `Invoice\InvoiceUpdated`, `Invoice\InvoiceCancelled`, `Invoice\InvoiceBookkept`, `InvoicePayment\InvoicePaymentBookkept`, `InvoicePayment\InvoicePaymentDeleted`, `Reminder\ReminderSent` |
+| `messages` | `PushNotification\PushNotificationQueued` |
+| `offers` | `Offer\OfferCreated`, `Offer\OfferUpdated`, `Offer\OfferCancelled` |
+| `orders` | `Order\OrderCreated`, `Order\OrderUpdated`, `Order\OrderCancelled` |
+| `projects` | `Project\ProjectCreated`, `Project\ProjectUpdated`, `Project\ProjectDeleted` |
+| `suppliers` | `Supplier\SupplierCreated`, `Supplier\SupplierUpdated`, `Supplier\SupplierDeleted` |
+| `supplier-invoices` | `SupplierInvoice\SupplierInvoiceCreated`, `SupplierInvoice\SupplierInvoiceUpdated`, `SupplierInvoice\SupplierInvoiceCancelled`, `SupplierInvoice\SupplierInvoiceBookkept` |
+| `termsofdeliveries` | `TermOfDelivery\TermOfDeliveryCreated`, `TermOfDelivery\TermOfDeliveryUpdated`, `TermOfDelivery\TermOfDeliveryDeleted` |
+| `termsofpayments` | `TermOfPayment\TermOfPaymentCreated`, `TermOfPayment\TermOfPaymentUpdated`, `TermOfPayment\TermOfPaymentDeleted` |
+| `vouchers` | `Voucher\VoucherCreated`, `Voucher\VoucherUpdated`, `Voucher\VoucherDeleted` |
+| `warehouse-stockbalances` | `WarehouseStockBalance\WarehouseStockBalanceChanged` |
+| `waysofdeliveries` | `WayOfDelivery\WayOfDeliveryCreated`, `WayOfDelivery\WayOfDeliveryUpdated`, `WayOfDelivery\WayOfDeliveryDeleted` |
 
 Every event has `$entityId`, `$tenantId` and `$payload`, which is the whole message. Some have more, which are null if Fortnox
 leaves them out:
