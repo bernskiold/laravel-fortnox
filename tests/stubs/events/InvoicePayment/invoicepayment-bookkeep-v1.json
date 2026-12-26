@@ -1,0 +1,10 @@
+{
+    "offset": "xDy28",
+    "tenantId": "29302",
+    "topic": "invoices",
+    "entityId": "3828",
+    "type": "invoicepayment-bookkeep-v1",
+    "timestamp": "2026-12-26T22:53:24.573+01:00",
+    "invoiceId": "1204",
+    "fullyPaid": true
+}

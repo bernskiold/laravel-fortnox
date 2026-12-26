@@ -1,0 +1,8 @@
+{
+    "offset": "xDy46",
+    "tenantId": "29302",
+    "topic": "supplier-invoices",
+    "entityId": "3846",
+    "type": "supplier-invoice-cancelled-v1",
+    "timestamp": "2026-12-26T22:53:24.573+01:00"
+}

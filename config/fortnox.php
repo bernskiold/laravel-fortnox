@@ -1,5 +1,6 @@
 <?php
 
+use BernskioldMedia\Fortnox\OffsetStorage\CacheOffsetStorage;
 use BernskioldMedia\Fortnox\TokenStorage\CacheTokenStorage;
 
 return [
@@ -61,6 +62,41 @@ return [
              */
             'callback' => '/oauth/fortnox/callback',
         ],
+    ],
+
+    /**
+     * The log channel for the `fortnox:listen` command: connections, received
+     * events and problems. Tokens and secrets are never logged.
+     *
+     * If set to null, the default log channel is used. Set it to 'null' to log nothing.
+     */
+    'log_channel' => env('FORTNOX_LOG_CHANNEL'),
+
+    /**
+     * Changes made in Fortnox, received by the `fortnox:listen` command.
+     */
+    'events' => [
+
+        /**
+         * The WebSocket that announces the changes.
+         */
+        'url' => env('FORTNOX_EVENTS_URL', 'wss://ws.fortnox.se/topics-v1'),
+
+        /**
+         * The topics to listen to, as `BernskioldMedia\Fortnox\Enums\EventTopic`
+         * cases or their values, such as 'customers'. Each one needs its scope.
+         *
+         * @see https://www.fortnox.se/developer/guides-and-good-to-know/websockets
+         */
+        'topics' => [],
+
+        /**
+         * Where to remember the last event handled. After a pause, Fortnox
+         * replays what came after it, up to 14 days back.
+         *
+         * This should implement the `BernskioldMedia\Fortnox\Contracts\EventOffsetStorage` interface.
+         */
+        'offset_storage' => CacheOffsetStorage::class,
     ],
 
     /**
