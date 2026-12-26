@@ -47,6 +47,6 @@ class Offer extends BaseResource
 
     protected function getEndpoint(): string
     {
-        return 'offers'.$this->version;
+        return $this->versioned('offers');
     }
 }

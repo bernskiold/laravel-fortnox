@@ -86,8 +86,8 @@ Filter a list before you fetch it. Use `search()` for a parameter that has no me
 Fortnox::orders()->notInvoiced()->from(now()->subMonth())->search('customernumber', '1')->page(2)->all();
 ```
 
-`print()` and `preview()` return the PDF as a string. Articles, invoices, offers and orders have a second version in
-Fortnox, which you reach with `v2()`, such as `Fortnox::invoices()->v2()->get(1)`.
+`print()` and `preview()` return the PDF as a string. Articles, invoices, offers and orders have two versions in
+Fortnox. The package uses version 2. Set `FORTNOX_VERSION=1` in your `.env` file to use version 1 of all of them.
 
 Upload and download files with their contents as a string:
 
