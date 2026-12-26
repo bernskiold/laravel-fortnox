@@ -8,6 +8,7 @@ use BernskioldMedia\Fortnox\Contracts\Resources\Crud\Readable;
 use BernskioldMedia\Fortnox\Contracts\Resources\Crud\Updateable;
 use BernskioldMedia\Fortnox\Contracts\Resources\Filters\FiltersDates;
 use BernskioldMedia\Fortnox\Contracts\Resources\Filters\FiltersFilter;
+use BernskioldMedia\Fortnox\Contracts\Resources\HasVersion2;
 
 class Invoice extends BaseResource
 {
@@ -18,6 +19,7 @@ class Invoice extends BaseResource
 
     use FiltersDates;
     use FiltersFilter;
+    use HasVersion2;
 
     public function cancelled(): static
     {
@@ -120,6 +122,6 @@ class Invoice extends BaseResource
 
     protected function getEndpoint(): string
     {
-        return 'invoices';
+        return $this->versioned('invoices');
     }
 }

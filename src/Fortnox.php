@@ -6,14 +6,23 @@ use BernskioldMedia\Fortnox\Resources\AbsenceTransaction;
 use BernskioldMedia\Fortnox\Resources\Account;
 use BernskioldMedia\Fortnox\Resources\AccountChart;
 use BernskioldMedia\Fortnox\Resources\Contract;
+use BernskioldMedia\Fortnox\Resources\ContractAccrual;
+use BernskioldMedia\Fortnox\Resources\ContractTemplate;
 use BernskioldMedia\Fortnox\Resources\Customer;
+use BernskioldMedia\Fortnox\Resources\CustomerReference;
 use BernskioldMedia\Fortnox\Resources\FinancialYear;
 use BernskioldMedia\Fortnox\Resources\Invoice;
+use BernskioldMedia\Fortnox\Resources\InvoiceAccrual;
+use BernskioldMedia\Fortnox\Resources\InvoicePayment;
+use BernskioldMedia\Fortnox\Resources\NoxFinansInvoice;
+use BernskioldMedia\Fortnox\Resources\Offer;
+use BernskioldMedia\Fortnox\Resources\Order;
 use BernskioldMedia\Fortnox\Resources\Project;
 use BernskioldMedia\Fortnox\Resources\Sie;
 use BernskioldMedia\Fortnox\Resources\Supplier;
 use BernskioldMedia\Fortnox\Resources\SupplierInvoice;
 use BernskioldMedia\Fortnox\Resources\SupplierInvoicePayment;
+use BernskioldMedia\Fortnox\Resources\TaxReduction;
 use BernskioldMedia\Fortnox\Resources\Voucher;
 
 class Fortnox
@@ -43,9 +52,24 @@ class Fortnox
         return new Contract($this->client);
     }
 
+    public function contractAccruals(): ContractAccrual
+    {
+        return new ContractAccrual($this->client);
+    }
+
+    public function contractTemplates(): ContractTemplate
+    {
+        return new ContractTemplate($this->client);
+    }
+
     public function customers(): Customer
     {
         return new Customer($this->client);
+    }
+
+    public function customerReferences(): CustomerReference
+    {
+        return new CustomerReference($this->client);
     }
 
     public function financialYears(): FinancialYear
@@ -56,6 +80,31 @@ class Fortnox
     public function invoices(): Invoice
     {
         return new Invoice($this->client);
+    }
+
+    public function invoiceAccruals(): InvoiceAccrual
+    {
+        return new InvoiceAccrual($this->client);
+    }
+
+    public function invoicePayments(): InvoicePayment
+    {
+        return new InvoicePayment($this->client);
+    }
+
+    public function noxFinansInvoices(): NoxFinansInvoice
+    {
+        return new NoxFinansInvoice($this->client);
+    }
+
+    public function offers(): Offer
+    {
+        return new Offer($this->client);
+    }
+
+    public function orders(): Order
+    {
+        return new Order($this->client);
     }
 
     public function project(): Project
@@ -81,6 +130,11 @@ class Fortnox
     public function supplierInvoicePayments(): SupplierInvoicePayment
     {
         return new SupplierInvoicePayment($this->client);
+    }
+
+    public function taxReductions(): TaxReduction
+    {
+        return new TaxReduction($this->client);
     }
 
     public function vouchers(): Voucher
