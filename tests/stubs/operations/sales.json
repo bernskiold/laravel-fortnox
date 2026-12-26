@@ -1,0 +1,594 @@
+{
+    "GET /3/contractaccruals": {
+        "ContractAccruals": [
+            {
+                "Sample": true
+            }
+        ],
+        "MetaInformation": {
+            "@TotalResources": 1,
+            "@TotalPages": 1,
+            "@CurrentPage": 1
+        }
+    },
+    "POST /3/contractaccruals": {
+        "ContractAccrual": {
+            "Sample": true
+        }
+    },
+    "DELETE /3/contractaccruals/{DocumentNumber}": null,
+    "GET /3/contractaccruals/{DocumentNumber}": {
+        "ContractAccrual": {
+            "Sample": true
+        }
+    },
+    "PUT /3/contractaccruals/{DocumentNumber}": {
+        "ContractAccrual": {
+            "Sample": true
+        }
+    },
+    "GET /3/contracts": {
+        "Contracts": [
+            {
+                "Sample": true
+            }
+        ]
+    },
+    "POST /3/contracts": {
+        "Contract": {
+            "Sample": true
+        }
+    },
+    "GET /3/contracts/{DocumentNumber}": {
+        "Contract": {
+            "Sample": true
+        }
+    },
+    "PUT /3/contracts/{DocumentNumber}": {
+        "Contract": {
+            "Sample": true
+        }
+    },
+    "PUT /3/contracts/{DocumentNumber}/createinvoice": {
+        "Contract": {
+            "Sample": true
+        }
+    },
+    "PUT /3/contracts/{DocumentNumber}/finish": {
+        "Contract": {
+            "Sample": true
+        }
+    },
+    "PUT /3/contracts/{DocumentNumber}/increaseinvoicecount": {
+        "Contract": {
+            "Sample": true
+        }
+    },
+    "GET /3/contracttemplates": {
+        "ContractTemplates": [
+            {
+                "Sample": true
+            }
+        ]
+    },
+    "POST /3/contracttemplates": {
+        "ContractTemplate": {
+            "Sample": true
+        }
+    },
+    "GET /3/contracttemplates/{TemplateNumber}": {
+        "ContractTemplate": {
+            "Sample": true
+        }
+    },
+    "PUT /3/contracttemplates/{TemplateNumber}": {
+        "ContractTemplate": {
+            "Sample": true
+        }
+    },
+    "GET /3/customerreferences": {
+        "CustomerReference": {
+            "CustomerReferenceRows": [
+                {
+                    "Sample": true
+                }
+            ]
+        }
+    },
+    "POST /3/customerreferences": {
+        "CustomerReference": {
+            "CustomerReferenceRows": [
+                {
+                    "Sample": true
+                }
+            ]
+        }
+    },
+    "DELETE /3/customerreferences/{CustomerReferenceRowId}": null,
+    "GET /3/customerreferences/{CustomerReferenceRowId}": {
+        "CustomerReference": {
+            "CustomerReferenceRows": [
+                {
+                    "Sample": true
+                }
+            ]
+        }
+    },
+    "PUT /3/customerreferences/{CustomerReferenceRowId}": {
+        "CustomerReference": {
+            "CustomerReferenceRows": [
+                {
+                    "Sample": true
+                }
+            ]
+        }
+    },
+    "GET /3/customers": {
+        "Customers": [
+            {
+                "Sample": true
+            }
+        ],
+        "MetaInformation": {
+            "@TotalResources": 1,
+            "@TotalPages": 1,
+            "@CurrentPage": 1
+        }
+    },
+    "POST /3/customers": {
+        "Customer": {
+            "Sample": true
+        }
+    },
+    "DELETE /3/customers/{CustomerNumber}": null,
+    "GET /3/customers/{CustomerNumber}": {
+        "Customer": {
+            "Sample": true
+        }
+    },
+    "PUT /3/customers/{CustomerNumber}": {
+        "Customer": {
+            "Sample": true
+        }
+    },
+    "GET /3/invoiceaccruals": {
+        "InvoiceAccruals": [
+            {
+                "Sample": true
+            }
+        ],
+        "MetaInformation": {
+            "@TotalResources": 1,
+            "@TotalPages": 1,
+            "@CurrentPage": 1
+        }
+    },
+    "POST /3/invoiceaccruals": {
+        "InvoiceAccrual": {
+            "Sample": true
+        }
+    },
+    "DELETE /3/invoiceaccruals/{InvoiceNumber}": null,
+    "GET /3/invoiceaccruals/{InvoiceNumber}": {
+        "InvoiceAccrual": {
+            "Sample": true
+        }
+    },
+    "PUT /3/invoiceaccruals/{InvoiceNumber}": {
+        "InvoiceAccrual": {
+            "Sample": true
+        }
+    },
+    "GET /3/invoicepayments": {
+        "InvoicePayments": [
+            {
+                "Sample": true
+            }
+        ],
+        "MetaInformation": {
+            "@TotalResources": 1,
+            "@TotalPages": 1,
+            "@CurrentPage": 1
+        }
+    },
+    "POST /3/invoicepayments": {
+        "InvoicePayment": {
+            "Sample": true
+        }
+    },
+    "DELETE /3/invoicepayments/{Number}": null,
+    "GET /3/invoicepayments/{Number}": {
+        "InvoicePayment": {
+            "Sample": true
+        }
+    },
+    "PUT /3/invoicepayments/{Number}": {
+        "InvoicePayment": {
+            "Sample": true
+        }
+    },
+    "PUT /3/invoicepayments/{Number}/bookkeep": {
+        "InvoicePayment": {
+            "Sample": true
+        }
+    },
+    "GET /3/invoices": {
+        "Invoices": [
+            {
+                "Sample": true
+            }
+        ]
+    },
+    "POST /3/invoices": {
+        "Invoice": {
+            "Sample": true
+        }
+    },
+    "GET /3/invoices-v2": {
+        "Invoices": [
+            {
+                "Sample": true
+            }
+        ]
+    },
+    "POST /3/invoices-v2": {
+        "Invoice": {
+            "Sample": true
+        }
+    },
+    "GET /3/invoices-v2/{DocumentNumber}": {
+        "Invoice": {
+            "Sample": true
+        }
+    },
+    "PUT /3/invoices-v2/{DocumentNumber}": {
+        "Invoice": {
+            "Sample": true
+        }
+    },
+    "PUT /3/invoices-v2/{DocumentNumber}/bookkeep": {
+        "Invoice": {
+            "Sample": true
+        }
+    },
+    "PUT /3/invoices-v2/{DocumentNumber}/cancel": {
+        "Invoice": {
+            "Sample": true
+        }
+    },
+    "PUT /3/invoices-v2/{DocumentNumber}/credit": {
+        "Invoice": {
+            "Sample": true
+        }
+    },
+    "GET /3/invoices-v2/{DocumentNumber}/einvoice": {
+        "Invoice": {
+            "Sample": true
+        }
+    },
+    "GET /3/invoices-v2/{DocumentNumber}/email": {
+        "Invoice": {
+            "Sample": true
+        }
+    },
+    "GET /3/invoices-v2/{DocumentNumber}/eprint": {
+        "Invoice": {
+            "Sample": true
+        }
+    },
+    "PUT /3/invoices-v2/{DocumentNumber}/externalprint": {
+        "Invoice": {
+            "Sample": true
+        }
+    },
+    "GET /3/invoices-v2/{DocumentNumber}/preview": "file contents",
+    "GET /3/invoices-v2/{DocumentNumber}/print": "file contents",
+    "GET /3/invoices-v2/{DocumentNumber}/printreminder": "file contents",
+    "PUT /3/invoices-v2/{DocumentNumber}/warehouseready": {
+        "Invoice": {
+            "Sample": true
+        }
+    },
+    "GET /3/invoices/{DocumentNumber}": {
+        "Invoice": {
+            "Sample": true
+        }
+    },
+    "PUT /3/invoices/{DocumentNumber}": {
+        "Invoice": {
+            "Sample": true
+        }
+    },
+    "PUT /3/invoices/{DocumentNumber}/bookkeep": {
+        "Invoice": {
+            "Sample": true
+        }
+    },
+    "PUT /3/invoices/{DocumentNumber}/cancel": {
+        "Invoice": {
+            "Sample": true
+        }
+    },
+    "PUT /3/invoices/{DocumentNumber}/credit": {
+        "Invoice": {
+            "Sample": true
+        }
+    },
+    "GET /3/invoices/{DocumentNumber}/einvoice": {
+        "Invoice": {
+            "Sample": true
+        }
+    },
+    "GET /3/invoices/{DocumentNumber}/email": {
+        "Invoice": {
+            "Sample": true
+        }
+    },
+    "GET /3/invoices/{DocumentNumber}/eprint": {
+        "Invoice": {
+            "Sample": true
+        }
+    },
+    "PUT /3/invoices/{DocumentNumber}/externalprint": {
+        "Invoice": {
+            "Sample": true
+        }
+    },
+    "GET /3/invoices/{DocumentNumber}/preview": "file contents",
+    "GET /3/invoices/{DocumentNumber}/print": "file contents",
+    "GET /3/invoices/{DocumentNumber}/printreminder": "file contents",
+    "PUT /3/invoices/{DocumentNumber}/warehouseready": {
+        "Invoice": {
+            "Sample": true
+        }
+    },
+    "POST /3/noxfinansinvoices": {
+        "NoxFinansInvoice": {
+            "Sample": true
+        }
+    },
+    "GET /3/noxfinansinvoices/{InvoiceNumber}": {
+        "NoxFinansInvoice": {
+            "Sample": true
+        }
+    },
+    "PUT /3/noxfinansinvoices/{InvoiceNumber}/pause": {
+        "NoxFinansInvoice": {
+            "Sample": true
+        }
+    },
+    "PUT /3/noxfinansinvoices/{InvoiceNumber}/report-payment": {
+        "NoxFinansInvoice": {
+            "Sample": true
+        }
+    },
+    "PUT /3/noxfinansinvoices/{InvoiceNumber}/stop": {
+        "NoxFinansInvoice": {
+            "Sample": true
+        }
+    },
+    "PUT /3/noxfinansinvoices/{InvoiceNumber}/take-fees": {
+        "NoxFinansInvoice": {
+            "Sample": true
+        }
+    },
+    "PUT /3/noxfinansinvoices/{InvoiceNumber}/unpause": {
+        "NoxFinansInvoice": {
+            "Sample": true
+        }
+    },
+    "GET /3/offers": {
+        "Offers": [
+            {
+                "Sample": true
+            }
+        ]
+    },
+    "POST /3/offers": {
+        "Offer": {
+            "Sample": true
+        }
+    },
+    "GET /3/offers-v2": {
+        "Offers": [
+            {
+                "Sample": true
+            }
+        ]
+    },
+    "POST /3/offers-v2": {
+        "Offer": {
+            "Sample": true
+        }
+    },
+    "GET /3/offers-v2/{DocumentNumber}": {
+        "Offer": {
+            "Sample": true
+        }
+    },
+    "PUT /3/offers-v2/{DocumentNumber}": {
+        "Offer": {
+            "Sample": true
+        }
+    },
+    "PUT /3/offers-v2/{DocumentNumber}/cancel": {
+        "Offer": {
+            "Sample": true
+        }
+    },
+    "PUT /3/offers-v2/{DocumentNumber}/createinvoice": {
+        "Offer": {
+            "Sample": true
+        }
+    },
+    "PUT /3/offers-v2/{DocumentNumber}/createorder": {
+        "Offer": {
+            "Sample": true
+        }
+    },
+    "GET /3/offers-v2/{DocumentNumber}/email": {
+        "Offer": {
+            "Sample": true
+        }
+    },
+    "PUT /3/offers-v2/{DocumentNumber}/externalprint": {
+        "Offer": {
+            "Sample": true
+        }
+    },
+    "GET /3/offers-v2/{DocumentNumber}/preview": "file contents",
+    "GET /3/offers-v2/{DocumentNumber}/print": "file contents",
+    "GET /3/offers/{DocumentNumber}": {
+        "Offer": {
+            "Sample": true
+        }
+    },
+    "PUT /3/offers/{DocumentNumber}": {
+        "Offer": {
+            "Sample": true
+        }
+    },
+    "PUT /3/offers/{DocumentNumber}/cancel": {
+        "Offer": {
+            "Sample": true
+        }
+    },
+    "PUT /3/offers/{DocumentNumber}/createinvoice": {
+        "Offer": {
+            "Sample": true
+        }
+    },
+    "PUT /3/offers/{DocumentNumber}/createorder": {
+        "Offer": {
+            "Sample": true
+        }
+    },
+    "GET /3/offers/{DocumentNumber}/email": {
+        "Offer": {
+            "Sample": true
+        }
+    },
+    "PUT /3/offers/{DocumentNumber}/externalprint": {
+        "Offer": {
+            "Sample": true
+        }
+    },
+    "GET /3/offers/{DocumentNumber}/preview": "file contents",
+    "GET /3/offers/{DocumentNumber}/print": "file contents",
+    "GET /3/orders": {
+        "Orders": [
+            {
+                "Sample": true
+            }
+        ]
+    },
+    "POST /3/orders": {
+        "Order": {
+            "Sample": true
+        }
+    },
+    "GET /3/orders-v2": {
+        "Orders": [
+            {
+                "Sample": true
+            }
+        ]
+    },
+    "POST /3/orders-v2": {
+        "Order": {
+            "Sample": true
+        }
+    },
+    "GET /3/orders-v2/{DocumentNumber}": {
+        "Order": {
+            "Sample": true
+        }
+    },
+    "PUT /3/orders-v2/{DocumentNumber}": {
+        "Order": {
+            "Sample": true
+        }
+    },
+    "PUT /3/orders-v2/{DocumentNumber}/cancel": {
+        "Order": {
+            "Sample": true
+        }
+    },
+    "PUT /3/orders-v2/{DocumentNumber}/createinvoice": {
+        "Order": {
+            "Sample": true
+        }
+    },
+    "GET /3/orders-v2/{DocumentNumber}/email": {
+        "Order": {
+            "Sample": true
+        }
+    },
+    "PUT /3/orders-v2/{DocumentNumber}/externalprint": {
+        "Order": {
+            "Sample": true
+        }
+    },
+    "GET /3/orders-v2/{DocumentNumber}/preview": "file contents",
+    "GET /3/orders-v2/{DocumentNumber}/print": "file contents",
+    "GET /3/orders/{DocumentNumber}": {
+        "Order": {
+            "Sample": true
+        }
+    },
+    "PUT /3/orders/{DocumentNumber}": {
+        "Order": {
+            "Sample": true
+        }
+    },
+    "PUT /3/orders/{DocumentNumber}/cancel": {
+        "Order": {
+            "Sample": true
+        }
+    },
+    "PUT /3/orders/{DocumentNumber}/createinvoice": {
+        "Order": {
+            "Sample": true
+        }
+    },
+    "GET /3/orders/{DocumentNumber}/email": {
+        "Order": {
+            "Sample": true
+        }
+    },
+    "PUT /3/orders/{DocumentNumber}/externalprint": {
+        "Order": {
+            "Sample": true
+        }
+    },
+    "GET /3/orders/{DocumentNumber}/preview": "file contents",
+    "GET /3/orders/{DocumentNumber}/print": "file contents",
+    "GET /3/taxreductions": {
+        "MetaInformation": {
+            "@TotalResources": 1,
+            "@TotalPages": 1,
+            "@CurrentPage": 1
+        },
+        "TaxReductions": [
+            {
+                "Sample": true
+            }
+        ]
+    },
+    "POST /3/taxreductions": {
+        "TaxReduction": {
+            "Sample": true
+        }
+    },
+    "DELETE /3/taxreductions/{Id}": null,
+    "GET /3/taxreductions/{Id}": {
+        "TaxReduction": {
+            "Sample": true
+        }
+    },
+    "PUT /3/taxreductions/{Id}": {
+        "TaxReduction": {
+            "Sample": true
+        }
+    }
+}

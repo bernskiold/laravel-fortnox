@@ -70,6 +70,33 @@ use BernskioldMedia\Fortnox\Facades\Fortnox;
 $invoices = Fortnox::invoices()->all()->get();
 ```
 
+Each resource has the actions that Fortnox offers for it, such as `all()`, `get()`, `create()`, `update()` and
+`delete()`. Send a record the way Fortnox documents it, inside its key:
+
+```php
+$offer = Fortnox::offers()->create(['Offer' => ['CustomerNumber' => '1', 'OfferRows' => [/* ... */]]]);
+
+Fortnox::offers()->sendViaEmail($offer->DocumentNumber);
+Fortnox::offers()->createOrder($offer->DocumentNumber);
+```
+
+Filter a list before you fetch it. Use `search()` for a parameter that has no method of its own:
+
+```php
+Fortnox::orders()->notInvoiced()->from(now()->subMonth())->search('customernumber', '1')->page(2)->all();
+```
+
+`print()` and `preview()` return the PDF as a string. Invoices, offers and orders have a second version in
+Fortnox, which you reach with `v2()`, such as `Fortnox::invoices()->v2()->get(1)`.
+
+### Resources
+
+These are the methods of the facade, by area:
+
+| Area | Methods |
+| --- | --- |
+| Sales | `contractAccruals`, `contracts`, `contractTemplates`, `customerReferences`, `customers`, `invoiceAccruals`, `invoicePayments`, `invoices`, `noxFinansInvoices`, `offers`, `orders`, `taxReductions` |
+
 ### Changing the token storage
 
 By default the package will store the access token in the Laravel cache. However, you can change this storage provider,
