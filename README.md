@@ -163,7 +163,8 @@ Event::listen('BernskioldMedia\Fortnox\Events\*', function (string $name, array 
 ```
 
 Keep listeners fast by queueing the work, because the command handles one event at a time. An event can arrive more than
-once. If a listener throws an exception, the command reconnects and Fortnox sends the event again.
+once. If a listener throws an exception, the command reconnects after 15 seconds and Fortnox sends the event again. After five
+failed attempts, the command reports the exception, logs the skipped event and continues with the next one.
 
 After a pause, Fortnox replays the events you missed, up to 14 days back. The position is stored in the cache by
 default. To store it elsewhere, implement `BernskioldMedia\Fortnox\Contracts\EventOffsetStorage` and set it as

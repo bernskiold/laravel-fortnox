@@ -197,6 +197,44 @@ it('leaves an event whose listener failed to be replayed', function () {
         ->and(ListenForEvents::isListening())->toBeFalse();
 });
 
+it('skips an event after five failed attempts and continues with the next', function () {
+    Exceptions::fake();
+    $file = tempnam(sys_get_temp_dir(), 'fortnox-log');
+    config()->set(['logging.channels.fortnox' => ['driver' => 'single', 'path' => $file], 'fortnox.log_channel' => 'fortnox']);
+    $handled = [];
+    Event::listen(function (CustomerUpdated $event) use (&$handled) {
+        $handled[] = $event->entityId;
+
+        if ($event->entityId === '2') {
+            throw new RuntimeException('Cannot be handled');
+        }
+    });
+    $messages = [
+        eventStub('Customer/customer-updated-v2', ['entityId' => '2', 'offset' => 'c2']),
+        eventStub('Customer/customer-updated-v2', ['entityId' => '3', 'offset' => 'c3']),
+    ];
+
+    // Each run is a new listener that Fortnox sends the same events to.
+    foreach (range(1, 4) as $attempt) {
+        listenTo($messages);
+    }
+
+    expect($handled)->toBe(['2', '2', '2', '2'])
+        ->and($this->offsets->getOffsets())->toBe([]);
+
+    listenTo($messages);
+
+    $log = file_get_contents($file);
+    Log::forgetChannel('fortnox');
+    @unlink($file);
+
+    expect($handled)->toBe(['2', '2', '2', '2', '2', '3'])
+        ->and($this->offsets->getOffsets())->toBe(['customers' => 'c3'])
+        ->and(ListenForEvents::isListening())->toBeTrue()
+        ->and($log)->toContain('ERROR: Fortnox event skipped, as its listener keeps failing. {"topic":"customers","type":"customer-updated-v2","entity_id":"2","offset":"c2","error":"Cannot be handled"}');
+    Exceptions::assertReportedCount(5);
+});
+
 it('is not listening when Fortnox rejects the sign-in', function () {
     Exceptions::fake();
 
