@@ -23,9 +23,9 @@ return [
 
     /**
      * Fortnox offers invoices, offers and orders in two versions.
-     * Set this to true to use version 2 of all of them.
+     * This is the version to use for all of them: 1 or 2.
      */
-    'use_version_2' => env('FORTNOX_USE_VERSION_2', false),
+    'version' => env('FORTNOX_VERSION', 2),
 
     /**
      * The OAuth base URL for Fortnox. This is used for the OAuth flow.
