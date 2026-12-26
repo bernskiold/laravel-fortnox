@@ -38,6 +38,6 @@ class Article extends BaseResource
 
     protected function getEndpoint(): string
     {
-        return 'articles'.$this->version;
+        return $this->versioned('articles');
     }
 }
