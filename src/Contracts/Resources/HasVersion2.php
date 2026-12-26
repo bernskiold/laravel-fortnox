@@ -12,6 +12,6 @@ trait HasVersion2
      */
     protected function versioned(string $endpoint): string
     {
-        return config('fortnox.use_version_2') ? $endpoint.'-v2' : $endpoint;
+        return (int) config('fortnox.version') === 1 ? $endpoint : $endpoint.'-v2';
     }
 }
