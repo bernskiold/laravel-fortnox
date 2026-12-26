@@ -1,0 +1,223 @@
+{
+    "GET /api/warehouse/deliveries-v1": [
+        {
+            "Sample": true
+        }
+    ],
+    "POST /api/warehouse/deliveries-v1/inbounddeliveries": {
+        "Sample": true
+    },
+    "GET /api/warehouse/deliveries-v1/inbounddeliveries/{id}": {
+        "Sample": true
+    },
+    "PATCH /api/warehouse/deliveries-v1/inbounddeliveries/{id}": null,
+    "PUT /api/warehouse/deliveries-v1/inbounddeliveries/{id}": {
+        "Sample": true
+    },
+    "PUT /api/warehouse/deliveries-v1/inbounddeliveries/{id}/release": null,
+    "PUT /api/warehouse/deliveries-v1/inbounddeliveries/{id}/void": null,
+    "POST /api/warehouse/deliveries-v1/outbounddeliveries": {
+        "Sample": true
+    },
+    "GET /api/warehouse/deliveries-v1/outbounddeliveries/{id}": {
+        "Sample": true
+    },
+    "PATCH /api/warehouse/deliveries-v1/outbounddeliveries/{id}": null,
+    "PUT /api/warehouse/deliveries-v1/outbounddeliveries/{id}": {
+        "Sample": true
+    },
+    "PUT /api/warehouse/deliveries-v1/outbounddeliveries/{id}/release": null,
+    "PUT /api/warehouse/deliveries-v1/outbounddeliveries/{id}/void": null,
+    "GET /api/warehouse/documentdeliveries/custom/documenttypes-v1": [
+        {
+            "Sample": true
+        }
+    ],
+    "POST /api/warehouse/documentdeliveries/custom/documenttypes-v1": 3,
+    "GET /api/warehouse/documentdeliveries/custom/documenttypes-v1/{type}": {
+        "Sample": true
+    },
+    "GET /api/warehouse/documentdeliveries/custom/inbound-v1/{type}/{id}": {
+        "Sample": true
+    },
+    "PUT /api/warehouse/documentdeliveries/custom/inbound-v1/{type}/{id}": {
+        "Sample": true
+    },
+    "PUT /api/warehouse/documentdeliveries/custom/inbound-v1/{type}/{id}/release": null,
+    "PUT /api/warehouse/documentdeliveries/custom/inbound-v1/{type}/{id}/void": null,
+    "GET /api/warehouse/documentdeliveries/custom/outbound-v1/{type}/{id}": {
+        "Sample": true
+    },
+    "PUT /api/warehouse/documentdeliveries/custom/outbound-v1/{type}/{id}": {
+        "Sample": true
+    },
+    "PUT /api/warehouse/documentdeliveries/custom/outbound-v1/{type}/{id}/release": null,
+    "PUT /api/warehouse/documentdeliveries/custom/outbound-v1/{type}/{id}/void": null,
+    "GET /api/warehouse/incominggoods-v1": [
+        {
+            "Sample": true
+        }
+    ],
+    "POST /api/warehouse/incominggoods-v1": {
+        "Sample": true
+    },
+    "GET /api/warehouse/incominggoods-v1/{id}": {
+        "Sample": true
+    },
+    "PATCH /api/warehouse/incominggoods-v1/{id}": {
+        "Sample": true
+    },
+    "PUT /api/warehouse/incominggoods-v1/{id}": {
+        "Sample": true
+    },
+    "PUT /api/warehouse/incominggoods-v1/{id}/completed": null,
+    "PUT /api/warehouse/incominggoods-v1/{id}/release": null,
+    "PUT /api/warehouse/incominggoods-v1/{id}/void": null,
+    "GET /api/warehouse/productionorders-v1": [
+        {
+            "Sample": true
+        }
+    ],
+    "POST /api/warehouse/productionorders-v1": {
+        "Sample": true
+    },
+    "GET /api/warehouse/productionorders-v1/billofmaterials/{itemId}": [
+        {
+            "Sample": true
+        }
+    ],
+    "PUT /api/warehouse/productionorders-v1/release/{id}": {
+        "Sample": true
+    },
+    "PUT /api/warehouse/productionorders-v1/void/{id}": null,
+    "GET /api/warehouse/productionorders-v1/{id}": {
+        "Sample": true
+    },
+    "PATCH /api/warehouse/productionorders-v1/{id}": {
+        "Sample": true
+    },
+    "PUT /api/warehouse/productionorders-v1/{id}": {
+        "Sample": true
+    },
+    "GET /api/warehouse/purchaseorders-v1": [
+        {
+            "Sample": true
+        }
+    ],
+    "POST /api/warehouse/purchaseorders-v1": {
+        "Sample": true
+    },
+    "GET /api/warehouse/purchaseorders-v1/csv": "file contents",
+    "PUT /api/warehouse/purchaseorders-v1/response": {
+        "Sample": true
+    },
+    "POST /api/warehouse/purchaseorders-v1/sendpurchaseorders": null,
+    "GET /api/warehouse/purchaseorders-v1/{id}": {
+        "Sample": true
+    },
+    "PUT /api/warehouse/purchaseorders-v1/{id}": {
+        "Sample": true
+    },
+    "PUT /api/warehouse/purchaseorders-v1/{id}/complete": null,
+    "PUT /api/warehouse/purchaseorders-v1/{id}/dropshipcomplete": {
+        "Sample": true
+    },
+    "GET /api/warehouse/purchaseorders-v1/{id}/matches": [
+        {
+            "Sample": true
+        }
+    ],
+    "GET /api/warehouse/purchaseorders-v1/{id}/notes": [
+        {
+            "Sample": true
+        }
+    ],
+    "PATCH /api/warehouse/purchaseorders-v1/{id}/partial": {
+        "Sample": true
+    },
+    "PUT /api/warehouse/purchaseorders-v1/{id}/response": {
+        "Sample": true
+    },
+    "POST /api/warehouse/purchaseorders-v1/{id}/send": null,
+    "PUT /api/warehouse/purchaseorders-v1/{id}/void": null,
+    "GET /api/warehouse/status-v1/stockbalance": [
+        {
+            "Sample": true
+        }
+    ],
+    "GET /api/warehouse/stockpoints-v1": [
+        {
+            "Sample": true
+        }
+    ],
+    "POST /api/warehouse/stockpoints-v1": {
+        "Sample": true
+    },
+    "GET /api/warehouse/stockpoints-v1/multi": [
+        {
+            "Sample": true
+        }
+    ],
+    "DELETE /api/warehouse/stockpoints-v1/{id}": {
+        "Sample": true
+    },
+    "GET /api/warehouse/stockpoints-v1/{id}": {
+        "Sample": true
+    },
+    "POST /api/warehouse/stockpoints-v1/{id}": {
+        "Sample": true
+    },
+    "PUT /api/warehouse/stockpoints-v1/{id}": {
+        "Sample": true
+    },
+    "GET /api/warehouse/stockpoints-v1/{id}/stocklocations": [
+        {
+            "Sample": true
+        }
+    ],
+    "GET /api/warehouse/stocktaking-v1": [
+        {
+            "Sample": true
+        }
+    ],
+    "POST /api/warehouse/stocktaking-v1": {
+        "Sample": true
+    },
+    "DELETE /api/warehouse/stocktaking-v1/{id}": null,
+    "GET /api/warehouse/stocktaking-v1/{id}": {
+        "Sample": true
+    },
+    "PUT /api/warehouse/stocktaking-v1/{id}": {
+        "Sample": true
+    },
+    "POST /api/warehouse/stocktaking-v1/{id}/addrows": 3,
+    "GET /api/warehouse/stocktaking-v1/{id}/candidates": [
+        {
+            "Sample": true
+        }
+    ],
+    "PUT /api/warehouse/stocktaking-v1/{id}/release": null,
+    "DELETE /api/warehouse/stocktaking-v1/{id}/rows": 3,
+    "GET /api/warehouse/stocktaking-v1/{id}/rows": [
+        {
+            "Sample": true
+        }
+    ],
+    "POST /api/warehouse/stocktaking-v1/{id}/rows": null,
+    "DELETE /api/warehouse/stocktaking-v1/{id}/rows/{rowId}": 3,
+    "PUT /api/warehouse/stocktaking-v1/{id}/void": null,
+    "POST /api/warehouse/stocktransfer-v1": {
+        "Sample": true
+    },
+    "GET /api/warehouse/stocktransfer-v1/{id}": {
+        "Sample": true
+    },
+    "PUT /api/warehouse/stocktransfer-v1/{id}": {
+        "Sample": true
+    },
+    "PUT /api/warehouse/stocktransfer-v1/{id}/release": null,
+    "PUT /api/warehouse/stocktransfer-v1/{id}/void": null,
+    "GET /api/warehouse/tenants-v4": {
+        "Sample": true
+    }
+}

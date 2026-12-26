@@ -64,3 +64,13 @@ it('downloads the contents of a file', function () {
         ->and(fortnox()->inbox()->download('f1'))->toBe('from inbox')
         ->and(fortnox()->archive()->downloadAttachment('f1'))->toBe('attached');
 });
+
+it('completes incoming goods with the date as the whole body', function () {
+    Http::fake(['*' => Http::response(null, 204)]);
+
+    fortnox()->incomingGoods()->complete(7, Carbon::parse('2026-03-31'));
+    fortnox()->purchaseOrders()->setResponses([7, 8], 'ACCEPTED');
+    fortnox()->purchaseOrders()->sendMany([7, 8]);
+
+    expect(Http::recorded()->map(fn (array $pair) => $pair[0]->body())->all())->toBe(['"2026-03-31"', '{"responseState":"ACCEPTED"}', '[7,8]']);
+});

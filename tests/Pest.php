@@ -55,6 +55,7 @@ function expectOperations(string $area, array $calls): void
             $answer === null => expect($result)->toBeIn([true, null], $request),
             is_scalar($answer) => expect($result)->toBe($answer, $request),
             $result instanceof ListResponse, $result instanceof Collection => expect(collect($result instanceof ListResponse ? $result->get() : $result)->map(fn (mixed $item) => $item->Sample ?? $item)->all())->toBeIn([[true], ['Sample']], $request),
+            $method === 'DELETE' => expect($result)->toBeTrue($request),
             // Some older methods return the record inside its key.
             default => expect($result->Sample ?? current((array) $result)->Sample ?? null)->toBeTrue($request),
         };
