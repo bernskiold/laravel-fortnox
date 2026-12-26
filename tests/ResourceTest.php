@@ -74,3 +74,26 @@ it('completes incoming goods with the date as the whole body', function () {
 
     expect(Http::recorded()->map(fn (array $pair) => $pair[0]->body())->all())->toBe(['"2026-03-31"', '{"responseState":"ACCEPTED"}', '[7,8]']);
 });
+
+it('changes a recurring only in the version that was read', function () {
+    Http::fake(['*' => Http::response(['id' => 'r1'], headers: ['ETag' => '"v3"'])]);
+    $recurrings = fortnox()->recurrings();
+
+    $recurrings->patch('r1', [['op' => 'replace', 'path' => '/project_id', 'value' => '12']], $recurrings->etag('r1'));
+
+    Http::assertSent(fn (Request $request) => $request->method() === 'PATCH' && $request->header('If-Match') === ['"v3"'] && $request->header('Content-Type') === ['application/json']);
+});
+
+it('sends changes and documents to a bank order in the formats Fortnox documents', function () {
+    Http::fake(['*/documents' => Http::response(null, 201), '*' => Http::response(['id' => 'o1'])]);
+
+    fortnox()->bankProcessOrders()->update('o1', ['status' => 'COMPLETED']);
+    fortnox()->bankProcessOrders()->saveDocument('o1', 'LiquidityCertificate', '%PDF-1.4', 'intyg.pdf', Carbon::parse('2026-03-31'));
+
+    [$update, $document] = Http::recorded()->map(fn (array $pair) => $pair[0])->all();
+
+    expect($update->header('Content-Type'))->toBe(['application/json-patch+json'])
+        ->and($update->body())->toBe('{"status":"COMPLETED"}')
+        ->and($document->method())->toBe('PUT')
+        ->and($document->body())->toContain('filename="intyg.pdf"')->toContain('name="type"')->toContain('LiquidityCertificate')->toContain('2026-03-31');
+});

@@ -1,0 +1,118 @@
+{
+    "GET /api/bank-process-orders/v1": {
+        "Sample": true
+    },
+    "GET /api/bank-process-orders/v1/find-by-organization-number/{organization_number}": {
+        "Sample": true
+    },
+    "GET /api/bank-process-orders/v1/{order_id}": {
+        "Sample": true
+    },
+    "PATCH /api/bank-process-orders/v1/{order_id}": {
+        "Sample": true
+    },
+    "GET /api/bank-process-orders/v1/{order_id}/documents": [
+        "Sample"
+    ],
+    "POST /api/bank-process-orders/v1/{order_id}/documents": null,
+    "PUT /api/bank-process-orders/v1/{order_id}/documents": null,
+    "GET /api/bank-process-orders/v1/{order_id}/documents/{document_type}/content": "file contents",
+    "GET /api/bank-process-start-orders/v1": {
+        "Sample": true
+    },
+    "GET /api/bank-process-start-orders/v1/{order_id}": {
+        "Sample": true
+    },
+    "PATCH /api/bank-process-start-orders/v1/{order_id}": {
+        "Sample": true
+    },
+    "GET /api/bank-process-start-orders/v1/{order_id}/documents": [
+        "Sample"
+    ],
+    "POST /api/bank-process-start-orders/v1/{order_id}/documents": null,
+    "GET /api/bank-process-start-orders/v1/{order_id}/documents/{document_type}/content": "file contents",
+    "GET /api/bank-process-webhooks/v1": {
+        "webhooks": [
+            {
+                "Sample": true
+            }
+        ]
+    },
+    "POST /api/bank-process-webhooks/v1": {
+        "Sample": true
+    },
+    "DELETE /api/bank-process-webhooks/v1/{webhook_id}": null,
+    "GET /api/bank-process-webhooks/v1/{webhook_id}": {
+        "Sample": true
+    },
+    "PATCH /api/bank-process-webhooks/v1/{webhook_id}": {
+        "Sample": true
+    },
+    "POST /api/bank-process-webhooks/v1/{webhook_id}/evaluate": null,
+    "GET /api/integration-developer/ratings-v1": [
+        {
+            "Sample": true
+        }
+    ],
+    "GET /api/integration-developer/sales-v1/{integrationId}": [
+        {
+            "Sample": true
+        }
+    ],
+    "GET /api/integration-developer/users/users-v1/{integrationId}/{tenantId}": [
+        {
+            "Sample": true
+        }
+    ],
+    "GET /api/recurring-billing/recurrings-invoice-requests-v1": [
+        {
+            "Sample": true
+        }
+    ],
+    "POST /api/recurring-billing/recurrings-invoice-requests-v1": {
+        "Sample": true
+    },
+    "GET /api/recurring-billing/recurrings-invoice-requests-v1/{invoice-request-id}": {
+        "Sample": true
+    },
+    "GET /api/recurring-billing/recurrings-v1": [
+        {
+            "Sample": true
+        }
+    ],
+    "POST /api/recurring-billing/recurrings-v1": {
+        "Sample": true
+    },
+    "GET /api/recurring-billing/recurrings-v1/{recurring-id}": {
+        "Sample": true
+    },
+    "PATCH /api/recurring-billing/recurrings-v1/{recurring-id}": {
+        "Sample": true
+    },
+    "PUT /api/recurring-billing/recurrings-v1/{recurring-id}": {
+        "Sample": true
+    },
+    "GET /api/recurring-billing/recurrings-v1/{recurring-id}/deviations": [
+        {
+            "Sample": true
+        }
+    ],
+    "GET /api/recurring-billing/recurrings-v1/{recurring-id}/deviations/{deviation-id}": {
+        "Sample": true
+    },
+    "GET /api/recurring-billing/recurrings-v1/{recurring-id}/labels": [
+        {
+            "Sample": true
+        }
+    ],
+    "GET /api/time/articles-v1": [
+        {
+            "Sample": true
+        }
+    ],
+    "GET /api/time/registrations-v2": [
+        {
+            "Sample": true
+        }
+    ]
+}

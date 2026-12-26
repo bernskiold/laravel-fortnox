@@ -112,6 +112,10 @@ These are the methods of the facade, by area:
 | Company | `companyInformation`, `companySettings`, `emailSenders`, `euVatLimitRegulation`, `lockedPeriod`, `me` |
 | Files | `archive`, `fileAttachments`, `inbox` |
 | Warehouse | `customDocumentTypes`, `customInboundDocuments`, `customOutboundDocuments`, `incomingGoods`, `manualDeliveries`, `manualInboundDeliveries`, `manualOutboundDeliveries`, `productionOrders`, `purchaseOrders`, `stockBalances`, `stockPoints`, `stockTakings`, `stockTransfers`, `warehouseStatus` |
+| Recurring billing | `recurringInvoiceRequests`, `recurrings` |
+| Time | `articleRegistrations`, `timeRegistrations` |
+| For banks | `bankProcessOrders`, `bankProcessStartOrders`, `bankProcessWebhooks` |
+| For developers | `integrations` |
 
 ### Changing the token storage
 
