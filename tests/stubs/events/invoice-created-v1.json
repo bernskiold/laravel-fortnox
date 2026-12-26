@@ -1,0 +1,8 @@
+{
+    "offset": "xDy24",
+    "tenantId": "29302",
+    "topic": "invoices",
+    "entityId": "3824",
+    "type": "invoice-created-v1",
+    "timestamp": "2026-12-26T22:53:24.573+01:00"
+}

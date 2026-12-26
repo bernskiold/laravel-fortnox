@@ -86,6 +86,56 @@ The build-in storage providers are:
 
 Both of these providers offer configuration settings in the `fortnox.php` config file.
 
+### Listening for changes in Fortnox
+
+Fortnox announces changes over a WebSocket. Choose the topics you need in the `fortnox.php` config file. Each topic
+needs its scope, and the [Fortnox documentation](https://www.fortnox.se/developer/guides-and-good-to-know/websockets)
+lists them. The package supports all of them, as cases of `BernskioldMedia\Fortnox\Enums\EventTopic`.
+
+```php
+'events' => [
+    'topics' => [EventTopic::Customers, EventTopic::Invoices],
+],
+```
+
+Keep the listener running with a process monitor such as Supervisor:
+
+```bash
+php artisan fortnox:listen
+```
+
+The command dispatches a `FortnoxEventReceived` event for each change. The event only identifies the record, so fetch
+its current values from the API:
+
+```php
+use BernskioldMedia\Fortnox\Enums\EventType;
+use BernskioldMedia\Fortnox\Events\FortnoxEventReceived;
+
+public function handle(FortnoxEventReceived $event): void
+{
+    match ($event->type) {
+        EventType::CustomerUpdated => SyncCustomer::dispatch($event->entityId),
+        EventType::InvoicePaymentBookkeep => MarkAsPaid::dispatch($event->payload->invoiceId),
+        default => null,
+    };
+}
+```
+
+`$event->payload` holds the whole message, including the fields only some types have. A type that Fortnox adds later
+still dispatches an event, with `$event->type` set to null and the raw value in `$event->payload->type`.
+
+Keep listeners fast by queueing the work, because the command handles one event at a time. An event can arrive more than
+once. If a listener throws an exception, the command reconnects and Fortnox sends the event again.
+
+After a pause, Fortnox replays the events you missed, up to 14 days back. The position is stored in the cache by
+default. To store it elsewhere, implement `BernskioldMedia\Fortnox\Contracts\EventOffsetStorage` and set it as
+`events.offset_storage` in the config. Call `deleteOffsets()` on it when you connect another Fortnox company.
+
+The command logs connections, received events and problems. Set `FORTNOX_LOG_CHANNEL` to one of your log channels to
+separate them from the rest of your logs. Tokens and secrets are never logged.
+
+`BernskioldMedia\Fortnox\Commands\ListenForEvents::isListening()` tells whether the listener is connected.
+
 ### Acting as user or application
 
 The package supports both accessing the API as a Fortnox user or as a system application (via a service account).

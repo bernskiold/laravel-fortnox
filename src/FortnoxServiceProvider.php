@@ -2,6 +2,7 @@
 
 namespace BernskioldMedia\Fortnox;
 
+use BernskioldMedia\Fortnox\Commands\ListenForEvents;
 use BernskioldMedia\Fortnox\Commands\RefreshFortnoxAccessToken;
 use BernskioldMedia\Fortnox\Contracts\TokenStorage;
 use BernskioldMedia\Fortnox\Exceptions\InvalidConfiguration;
@@ -27,7 +28,7 @@ class FortnoxServiceProvider extends PackageServiceProvider
             ->name('laravel-fortnox')
             ->hasRoute('web')
             ->hasConfigFile()
-            ->hasCommand(RefreshFortnoxAccessToken::class)
+            ->hasCommands(RefreshFortnoxAccessToken::class, ListenForEvents::class)
             ->hasInstallCommand(function (InstallCommand $command) {
                 $command
                     ->publishConfigFile()

@@ -1,0 +1,10 @@
+{
+    "offset": "xDy22",
+    "tenantId": "29302",
+    "topic": "financial-years",
+    "entityId": "1930",
+    "type": "account-updated-v1",
+    "timestamp": "2026-12-26T22:53:24.573+01:00",
+    "year": 2026,
+    "id": 1930
+}
