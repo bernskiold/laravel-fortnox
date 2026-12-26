@@ -8,11 +8,15 @@ use BernskioldMedia\Fortnox\Resources\AccountChart;
 use BernskioldMedia\Fortnox\Resources\Archive;
 use BernskioldMedia\Fortnox\Resources\Article;
 use BernskioldMedia\Fortnox\Resources\ArticleFileConnection;
+use BernskioldMedia\Fortnox\Resources\ArticleRegistration;
 use BernskioldMedia\Fortnox\Resources\ArticleUrlConnection;
 use BernskioldMedia\Fortnox\Resources\Asset;
 use BernskioldMedia\Fortnox\Resources\AssetFileConnection;
 use BernskioldMedia\Fortnox\Resources\AssetType;
 use BernskioldMedia\Fortnox\Resources\AttendanceTransaction;
+use BernskioldMedia\Fortnox\Resources\BankProcessOrder;
+use BernskioldMedia\Fortnox\Resources\BankProcessStartOrder;
+use BernskioldMedia\Fortnox\Resources\BankProcessWebhook;
 use BernskioldMedia\Fortnox\Resources\CompanyInformation;
 use BernskioldMedia\Fortnox\Resources\CompanySettings;
 use BernskioldMedia\Fortnox\Resources\Contract;
@@ -33,6 +37,7 @@ use BernskioldMedia\Fortnox\Resources\FileAttachment;
 use BernskioldMedia\Fortnox\Resources\FinancialYear;
 use BernskioldMedia\Fortnox\Resources\Inbox;
 use BernskioldMedia\Fortnox\Resources\IncomingGoods;
+use BernskioldMedia\Fortnox\Resources\Integration;
 use BernskioldMedia\Fortnox\Resources\Invoice;
 use BernskioldMedia\Fortnox\Resources\InvoiceAccrual;
 use BernskioldMedia\Fortnox\Resources\InvoicePayment;
@@ -54,6 +59,8 @@ use BernskioldMedia\Fortnox\Resources\PrintTemplate;
 use BernskioldMedia\Fortnox\Resources\ProductionOrder;
 use BernskioldMedia\Fortnox\Resources\Project;
 use BernskioldMedia\Fortnox\Resources\PurchaseOrder;
+use BernskioldMedia\Fortnox\Resources\Recurring;
+use BernskioldMedia\Fortnox\Resources\RecurringInvoiceRequest;
 use BernskioldMedia\Fortnox\Resources\SalaryTransaction;
 use BernskioldMedia\Fortnox\Resources\ScheduleTime;
 use BernskioldMedia\Fortnox\Resources\Sie;
@@ -70,6 +77,7 @@ use BernskioldMedia\Fortnox\Resources\SupplierInvoicePayment;
 use BernskioldMedia\Fortnox\Resources\TaxReduction;
 use BernskioldMedia\Fortnox\Resources\TermsOfDelivery;
 use BernskioldMedia\Fortnox\Resources\TermsOfPayment;
+use BernskioldMedia\Fortnox\Resources\TimeRegistration;
 use BernskioldMedia\Fortnox\Resources\Unit;
 use BernskioldMedia\Fortnox\Resources\VacationDebtBasis;
 use BernskioldMedia\Fortnox\Resources\Voucher;
@@ -86,11 +94,15 @@ use Illuminate\Support\Facades\Facade;
  * @method static Archive archive()
  * @method static Article articles()
  * @method static ArticleFileConnection articleFileConnections()
+ * @method static ArticleRegistration articleRegistrations()
  * @method static ArticleUrlConnection articleUrlConnections()
  * @method static Asset assets()
  * @method static AssetFileConnection assetFileConnections()
  * @method static AssetType assetTypes()
  * @method static AttendanceTransaction attendanceTransactions()
+ * @method static BankProcessOrder bankProcessOrders()
+ * @method static BankProcessStartOrder bankProcessStartOrders()
+ * @method static BankProcessWebhook bankProcessWebhooks()
  * @method static CompanyInformation companyInformation()
  * @method static CompanySettings companySettings()
  * @method static Contract contracts()
@@ -111,6 +123,7 @@ use Illuminate\Support\Facades\Facade;
  * @method static FinancialYear financialYears()
  * @method static Inbox inbox()
  * @method static IncomingGoods incomingGoods()
+ * @method static Integration integrations()
  * @method static Invoice invoices()
  * @method static InvoiceAccrual invoiceAccruals()
  * @method static InvoicePayment invoicePayments()
@@ -133,6 +146,8 @@ use Illuminate\Support\Facades\Facade;
  * @method static Project project()
  * @method static Project projects()
  * @method static PurchaseOrder purchaseOrders()
+ * @method static Recurring recurrings()
+ * @method static RecurringInvoiceRequest recurringInvoiceRequests()
  * @method static SalaryTransaction salaryTransactions()
  * @method static ScheduleTime scheduleTimes()
  * @method static Sie sie()
@@ -149,6 +164,7 @@ use Illuminate\Support\Facades\Facade;
  * @method static TaxReduction taxReductions()
  * @method static TermsOfDelivery termsOfDeliveries()
  * @method static TermsOfPayment termsOfPayments()
+ * @method static TimeRegistration timeRegistrations()
  * @method static Unit units()
  * @method static VacationDebtBasis vacationDebtBasis()
  * @method static Voucher vouchers()

@@ -8,11 +8,15 @@ use BernskioldMedia\Fortnox\Resources\AccountChart;
 use BernskioldMedia\Fortnox\Resources\Archive;
 use BernskioldMedia\Fortnox\Resources\Article;
 use BernskioldMedia\Fortnox\Resources\ArticleFileConnection;
+use BernskioldMedia\Fortnox\Resources\ArticleRegistration;
 use BernskioldMedia\Fortnox\Resources\ArticleUrlConnection;
 use BernskioldMedia\Fortnox\Resources\Asset;
 use BernskioldMedia\Fortnox\Resources\AssetFileConnection;
 use BernskioldMedia\Fortnox\Resources\AssetType;
 use BernskioldMedia\Fortnox\Resources\AttendanceTransaction;
+use BernskioldMedia\Fortnox\Resources\BankProcessOrder;
+use BernskioldMedia\Fortnox\Resources\BankProcessStartOrder;
+use BernskioldMedia\Fortnox\Resources\BankProcessWebhook;
 use BernskioldMedia\Fortnox\Resources\CompanyInformation;
 use BernskioldMedia\Fortnox\Resources\CompanySettings;
 use BernskioldMedia\Fortnox\Resources\Contract;
@@ -33,6 +37,7 @@ use BernskioldMedia\Fortnox\Resources\FileAttachment;
 use BernskioldMedia\Fortnox\Resources\FinancialYear;
 use BernskioldMedia\Fortnox\Resources\Inbox;
 use BernskioldMedia\Fortnox\Resources\IncomingGoods;
+use BernskioldMedia\Fortnox\Resources\Integration;
 use BernskioldMedia\Fortnox\Resources\Invoice;
 use BernskioldMedia\Fortnox\Resources\InvoiceAccrual;
 use BernskioldMedia\Fortnox\Resources\InvoicePayment;
@@ -54,6 +59,8 @@ use BernskioldMedia\Fortnox\Resources\PrintTemplate;
 use BernskioldMedia\Fortnox\Resources\ProductionOrder;
 use BernskioldMedia\Fortnox\Resources\Project;
 use BernskioldMedia\Fortnox\Resources\PurchaseOrder;
+use BernskioldMedia\Fortnox\Resources\Recurring;
+use BernskioldMedia\Fortnox\Resources\RecurringInvoiceRequest;
 use BernskioldMedia\Fortnox\Resources\SalaryTransaction;
 use BernskioldMedia\Fortnox\Resources\ScheduleTime;
 use BernskioldMedia\Fortnox\Resources\Sie;
@@ -70,6 +77,7 @@ use BernskioldMedia\Fortnox\Resources\SupplierInvoicePayment;
 use BernskioldMedia\Fortnox\Resources\TaxReduction;
 use BernskioldMedia\Fortnox\Resources\TermsOfDelivery;
 use BernskioldMedia\Fortnox\Resources\TermsOfPayment;
+use BernskioldMedia\Fortnox\Resources\TimeRegistration;
 use BernskioldMedia\Fortnox\Resources\Unit;
 use BernskioldMedia\Fortnox\Resources\VacationDebtBasis;
 use BernskioldMedia\Fortnox\Resources\Voucher;
@@ -115,6 +123,11 @@ class Fortnox
         return new ArticleFileConnection($this->client);
     }
 
+    public function articleRegistrations(): ArticleRegistration
+    {
+        return new ArticleRegistration($this->client);
+    }
+
     public function articleUrlConnections(): ArticleUrlConnection
     {
         return new ArticleUrlConnection($this->client);
@@ -138,6 +151,21 @@ class Fortnox
     public function attendanceTransactions(): AttendanceTransaction
     {
         return new AttendanceTransaction($this->client);
+    }
+
+    public function bankProcessOrders(): BankProcessOrder
+    {
+        return new BankProcessOrder($this->client);
+    }
+
+    public function bankProcessStartOrders(): BankProcessStartOrder
+    {
+        return new BankProcessStartOrder($this->client);
+    }
+
+    public function bankProcessWebhooks(): BankProcessWebhook
+    {
+        return new BankProcessWebhook($this->client);
     }
 
     public function companyInformation(): CompanyInformation
@@ -238,6 +266,11 @@ class Fortnox
     public function incomingGoods(): IncomingGoods
     {
         return new IncomingGoods($this->client);
+    }
+
+    public function integrations(): Integration
+    {
+        return new Integration($this->client);
     }
 
     public function invoices(): Invoice
@@ -350,6 +383,16 @@ class Fortnox
         return new PurchaseOrder($this->client);
     }
 
+    public function recurrings(): Recurring
+    {
+        return new Recurring($this->client);
+    }
+
+    public function recurringInvoiceRequests(): RecurringInvoiceRequest
+    {
+        return new RecurringInvoiceRequest($this->client);
+    }
+
     public function salaryTransactions(): SalaryTransaction
     {
         return new SalaryTransaction($this->client);
@@ -428,6 +471,11 @@ class Fortnox
     public function termsOfPayments(): TermsOfPayment
     {
         return new TermsOfPayment($this->client);
+    }
+
+    public function timeRegistrations(): TimeRegistration
+    {
+        return new TimeRegistration($this->client);
     }
 
     public function units(): Unit
