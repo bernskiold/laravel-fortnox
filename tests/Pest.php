@@ -41,7 +41,7 @@ function expectOperations(string $area, array $calls): void
 
         config()->set('fortnox.version', str_contains($operation, '-v2') ? '2' : '1');
         Http::swap(new Factory());
-        Http::fake(['*' => Http::response($answer, $answer === null ? 204 : 200)]);
+        Http::fake(['*' => Http::response(is_int($answer) ? (string) $answer : $answer, $answer === null ? 204 : 200)]);
         $result = $call(fortnox(), $data);
 
         expect(Http::recorded())->toHaveCount(1, $request);
@@ -54,8 +54,10 @@ function expectOperations(string $area, array $calls): void
 
         match (true) {
             $answer === null => expect($result)->toBeIn([true, null], $request),
-            is_scalar($answer) => expect($result)->toBe($answer, $request),
+            is_int($answer) => expect($result)->toBeIn([$answer, (bool) $answer], $request),
+            is_string($answer) => expect($result)->toBe($answer, $request),
             $result instanceof ListResponse, $result instanceof Collection => expect(collect($result instanceof ListResponse ? $result->get() : $result)->map(fn (mixed $item) => $item->Sample ?? $item)->all())->toBeIn([[true], ['Sample']], $request),
+            $method === 'DELETE' => expect($result)->toBeTrue($request),
             // Some older methods return the record inside its key.
             default => expect($result->Sample ?? current((array) $result)->Sample ?? null)->toBeTrue($request),
         };

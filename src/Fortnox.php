@@ -20,8 +20,11 @@ use BernskioldMedia\Fortnox\Resources\ContractAccrual;
 use BernskioldMedia\Fortnox\Resources\ContractTemplate;
 use BernskioldMedia\Fortnox\Resources\CostCenter;
 use BernskioldMedia\Fortnox\Resources\Currency;
+use BernskioldMedia\Fortnox\Resources\CustomDocumentType;
 use BernskioldMedia\Fortnox\Resources\Customer;
 use BernskioldMedia\Fortnox\Resources\CustomerReference;
+use BernskioldMedia\Fortnox\Resources\CustomInboundDocument;
+use BernskioldMedia\Fortnox\Resources\CustomOutboundDocument;
 use BernskioldMedia\Fortnox\Resources\EmailSender;
 use BernskioldMedia\Fortnox\Resources\Employee;
 use BernskioldMedia\Fortnox\Resources\EuVatLimitRegulation;
@@ -29,11 +32,15 @@ use BernskioldMedia\Fortnox\Resources\Expense;
 use BernskioldMedia\Fortnox\Resources\FileAttachment;
 use BernskioldMedia\Fortnox\Resources\FinancialYear;
 use BernskioldMedia\Fortnox\Resources\Inbox;
+use BernskioldMedia\Fortnox\Resources\IncomingGoods;
 use BernskioldMedia\Fortnox\Resources\Invoice;
 use BernskioldMedia\Fortnox\Resources\InvoiceAccrual;
 use BernskioldMedia\Fortnox\Resources\InvoicePayment;
 use BernskioldMedia\Fortnox\Resources\Label;
 use BernskioldMedia\Fortnox\Resources\LockedPeriod;
+use BernskioldMedia\Fortnox\Resources\ManualDelivery;
+use BernskioldMedia\Fortnox\Resources\ManualInboundDelivery;
+use BernskioldMedia\Fortnox\Resources\ManualOutboundDelivery;
 use BernskioldMedia\Fortnox\Resources\Me;
 use BernskioldMedia\Fortnox\Resources\ModeOfPayment;
 use BernskioldMedia\Fortnox\Resources\NoxFinansInvoice;
@@ -44,10 +51,16 @@ use BernskioldMedia\Fortnox\Resources\PreDefinedVoucherSeries;
 use BernskioldMedia\Fortnox\Resources\Price;
 use BernskioldMedia\Fortnox\Resources\PriceList;
 use BernskioldMedia\Fortnox\Resources\PrintTemplate;
+use BernskioldMedia\Fortnox\Resources\ProductionOrder;
 use BernskioldMedia\Fortnox\Resources\Project;
+use BernskioldMedia\Fortnox\Resources\PurchaseOrder;
 use BernskioldMedia\Fortnox\Resources\SalaryTransaction;
 use BernskioldMedia\Fortnox\Resources\ScheduleTime;
 use BernskioldMedia\Fortnox\Resources\Sie;
+use BernskioldMedia\Fortnox\Resources\StockBalance;
+use BernskioldMedia\Fortnox\Resources\StockPoint;
+use BernskioldMedia\Fortnox\Resources\StockTaking;
+use BernskioldMedia\Fortnox\Resources\StockTransfer;
 use BernskioldMedia\Fortnox\Resources\Supplier;
 use BernskioldMedia\Fortnox\Resources\SupplierInvoice;
 use BernskioldMedia\Fortnox\Resources\SupplierInvoiceAccrual;
@@ -62,6 +75,7 @@ use BernskioldMedia\Fortnox\Resources\VacationDebtBasis;
 use BernskioldMedia\Fortnox\Resources\Voucher;
 use BernskioldMedia\Fortnox\Resources\VoucherFileConnection;
 use BernskioldMedia\Fortnox\Resources\VoucherSeries;
+use BernskioldMedia\Fortnox\Resources\WarehouseStatus;
 use BernskioldMedia\Fortnox\Resources\WayOfDelivery;
 
 class Fortnox
@@ -161,6 +175,11 @@ class Fortnox
         return new Currency($this->client);
     }
 
+    public function customDocumentTypes(): CustomDocumentType
+    {
+        return new CustomDocumentType($this->client);
+    }
+
     public function customers(): Customer
     {
         return new Customer($this->client);
@@ -169,6 +188,16 @@ class Fortnox
     public function customerReferences(): CustomerReference
     {
         return new CustomerReference($this->client);
+    }
+
+    public function customInboundDocuments(): CustomInboundDocument
+    {
+        return new CustomInboundDocument($this->client);
+    }
+
+    public function customOutboundDocuments(): CustomOutboundDocument
+    {
+        return new CustomOutboundDocument($this->client);
     }
 
     public function emailSenders(): EmailSender
@@ -206,6 +235,11 @@ class Fortnox
         return new Inbox($this->client);
     }
 
+    public function incomingGoods(): IncomingGoods
+    {
+        return new IncomingGoods($this->client);
+    }
+
     public function invoices(): Invoice
     {
         return new Invoice($this->client);
@@ -229,6 +263,21 @@ class Fortnox
     public function lockedPeriod(): LockedPeriod
     {
         return new LockedPeriod($this->client);
+    }
+
+    public function manualDeliveries(): ManualDelivery
+    {
+        return new ManualDelivery($this->client);
+    }
+
+    public function manualInboundDeliveries(): ManualInboundDelivery
+    {
+        return new ManualInboundDelivery($this->client);
+    }
+
+    public function manualOutboundDeliveries(): ManualOutboundDelivery
+    {
+        return new ManualOutboundDelivery($this->client);
     }
 
     public function me(): Me
@@ -281,6 +330,11 @@ class Fortnox
         return new PrintTemplate($this->client);
     }
 
+    public function productionOrders(): ProductionOrder
+    {
+        return new ProductionOrder($this->client);
+    }
+
     public function project(): Project
     {
         return new Project($this->client);
@@ -289,6 +343,11 @@ class Fortnox
     public function projects(): Project
     {
         return new Project($this->client);
+    }
+
+    public function purchaseOrders(): PurchaseOrder
+    {
+        return new PurchaseOrder($this->client);
     }
 
     public function salaryTransactions(): SalaryTransaction
@@ -304,6 +363,26 @@ class Fortnox
     public function sie(): Sie
     {
         return new Sie($this->client);
+    }
+
+    public function stockBalances(): StockBalance
+    {
+        return new StockBalance($this->client);
+    }
+
+    public function stockPoints(): StockPoint
+    {
+        return new StockPoint($this->client);
+    }
+
+    public function stockTakings(): StockTaking
+    {
+        return new StockTaking($this->client);
+    }
+
+    public function stockTransfers(): StockTransfer
+    {
+        return new StockTransfer($this->client);
     }
 
     public function suppliers(): Supplier
@@ -374,6 +453,11 @@ class Fortnox
     public function voucherSeries(): VoucherSeries
     {
         return new VoucherSeries($this->client);
+    }
+
+    public function warehouseStatus(): WarehouseStatus
+    {
+        return new WarehouseStatus($this->client);
     }
 
     public function wayOfDeliveries(): WayOfDelivery

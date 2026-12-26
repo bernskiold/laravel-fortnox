@@ -111,6 +111,7 @@ These are the methods of the facade, by area:
 | Payroll | `absenceTransactions`, `attendanceTransactions`, `employees`, `expenses`, `salaryTransactions`, `scheduleTimes`, `vacationDebtBasis` |
 | Company | `companyInformation`, `companySettings`, `emailSenders`, `euVatLimitRegulation`, `lockedPeriod`, `me` |
 | Files | `archive`, `fileAttachments`, `inbox` |
+| Warehouse | `customDocumentTypes`, `customInboundDocuments`, `customOutboundDocuments`, `incomingGoods`, `manualDeliveries`, `manualInboundDeliveries`, `manualOutboundDeliveries`, `productionOrders`, `purchaseOrders`, `stockBalances`, `stockPoints`, `stockTakings`, `stockTransfers`, `warehouseStatus` |
 
 ### Changing the token storage
 

@@ -20,8 +20,11 @@ use BernskioldMedia\Fortnox\Resources\ContractAccrual;
 use BernskioldMedia\Fortnox\Resources\ContractTemplate;
 use BernskioldMedia\Fortnox\Resources\CostCenter;
 use BernskioldMedia\Fortnox\Resources\Currency;
+use BernskioldMedia\Fortnox\Resources\CustomDocumentType;
 use BernskioldMedia\Fortnox\Resources\Customer;
 use BernskioldMedia\Fortnox\Resources\CustomerReference;
+use BernskioldMedia\Fortnox\Resources\CustomInboundDocument;
+use BernskioldMedia\Fortnox\Resources\CustomOutboundDocument;
 use BernskioldMedia\Fortnox\Resources\EmailSender;
 use BernskioldMedia\Fortnox\Resources\Employee;
 use BernskioldMedia\Fortnox\Resources\EuVatLimitRegulation;
@@ -29,11 +32,15 @@ use BernskioldMedia\Fortnox\Resources\Expense;
 use BernskioldMedia\Fortnox\Resources\FileAttachment;
 use BernskioldMedia\Fortnox\Resources\FinancialYear;
 use BernskioldMedia\Fortnox\Resources\Inbox;
+use BernskioldMedia\Fortnox\Resources\IncomingGoods;
 use BernskioldMedia\Fortnox\Resources\Invoice;
 use BernskioldMedia\Fortnox\Resources\InvoiceAccrual;
 use BernskioldMedia\Fortnox\Resources\InvoicePayment;
 use BernskioldMedia\Fortnox\Resources\Label;
 use BernskioldMedia\Fortnox\Resources\LockedPeriod;
+use BernskioldMedia\Fortnox\Resources\ManualDelivery;
+use BernskioldMedia\Fortnox\Resources\ManualInboundDelivery;
+use BernskioldMedia\Fortnox\Resources\ManualOutboundDelivery;
 use BernskioldMedia\Fortnox\Resources\Me;
 use BernskioldMedia\Fortnox\Resources\ModeOfPayment;
 use BernskioldMedia\Fortnox\Resources\NoxFinansInvoice;
@@ -44,10 +51,16 @@ use BernskioldMedia\Fortnox\Resources\PreDefinedVoucherSeries;
 use BernskioldMedia\Fortnox\Resources\Price;
 use BernskioldMedia\Fortnox\Resources\PriceList;
 use BernskioldMedia\Fortnox\Resources\PrintTemplate;
+use BernskioldMedia\Fortnox\Resources\ProductionOrder;
 use BernskioldMedia\Fortnox\Resources\Project;
+use BernskioldMedia\Fortnox\Resources\PurchaseOrder;
 use BernskioldMedia\Fortnox\Resources\SalaryTransaction;
 use BernskioldMedia\Fortnox\Resources\ScheduleTime;
 use BernskioldMedia\Fortnox\Resources\Sie;
+use BernskioldMedia\Fortnox\Resources\StockBalance;
+use BernskioldMedia\Fortnox\Resources\StockPoint;
+use BernskioldMedia\Fortnox\Resources\StockTaking;
+use BernskioldMedia\Fortnox\Resources\StockTransfer;
 use BernskioldMedia\Fortnox\Resources\Supplier;
 use BernskioldMedia\Fortnox\Resources\SupplierInvoice;
 use BernskioldMedia\Fortnox\Resources\SupplierInvoiceAccrual;
@@ -62,6 +75,7 @@ use BernskioldMedia\Fortnox\Resources\VacationDebtBasis;
 use BernskioldMedia\Fortnox\Resources\Voucher;
 use BernskioldMedia\Fortnox\Resources\VoucherFileConnection;
 use BernskioldMedia\Fortnox\Resources\VoucherSeries;
+use BernskioldMedia\Fortnox\Resources\WarehouseStatus;
 use BernskioldMedia\Fortnox\Resources\WayOfDelivery;
 use Illuminate\Support\Facades\Facade;
 
@@ -84,8 +98,11 @@ use Illuminate\Support\Facades\Facade;
  * @method static ContractTemplate contractTemplates()
  * @method static CostCenter costCenters()
  * @method static Currency currencies()
+ * @method static CustomDocumentType customDocumentTypes()
  * @method static Customer customers()
  * @method static CustomerReference customerReferences()
+ * @method static CustomInboundDocument customInboundDocuments()
+ * @method static CustomOutboundDocument customOutboundDocuments()
  * @method static EmailSender emailSenders()
  * @method static Employee employees()
  * @method static EuVatLimitRegulation euVatLimitRegulation()
@@ -93,11 +110,15 @@ use Illuminate\Support\Facades\Facade;
  * @method static FileAttachment fileAttachments()
  * @method static FinancialYear financialYears()
  * @method static Inbox inbox()
+ * @method static IncomingGoods incomingGoods()
  * @method static Invoice invoices()
  * @method static InvoiceAccrual invoiceAccruals()
  * @method static InvoicePayment invoicePayments()
  * @method static Label labels()
  * @method static LockedPeriod lockedPeriod()
+ * @method static ManualDelivery manualDeliveries()
+ * @method static ManualInboundDelivery manualInboundDeliveries()
+ * @method static ManualOutboundDelivery manualOutboundDeliveries()
  * @method static Me me()
  * @method static ModeOfPayment modesOfPayments()
  * @method static NoxFinansInvoice noxFinansInvoices()
@@ -108,11 +129,17 @@ use Illuminate\Support\Facades\Facade;
  * @method static Price prices()
  * @method static PriceList priceLists()
  * @method static PrintTemplate printTemplates()
+ * @method static ProductionOrder productionOrders()
  * @method static Project project()
  * @method static Project projects()
+ * @method static PurchaseOrder purchaseOrders()
  * @method static SalaryTransaction salaryTransactions()
  * @method static ScheduleTime scheduleTimes()
  * @method static Sie sie()
+ * @method static StockBalance stockBalances()
+ * @method static StockPoint stockPoints()
+ * @method static StockTaking stockTakings()
+ * @method static StockTransfer stockTransfers()
  * @method static Supplier suppliers()
  * @method static SupplierInvoice supplierInvoices()
  * @method static SupplierInvoiceAccrual supplierInvoiceAccruals()
@@ -127,6 +154,7 @@ use Illuminate\Support\Facades\Facade;
  * @method static Voucher vouchers()
  * @method static VoucherFileConnection voucherFileConnections()
  * @method static VoucherSeries voucherSeries()
+ * @method static WarehouseStatus warehouseStatus()
  * @method static WayOfDelivery wayOfDeliveries()
  *
  * @see \BernskioldMedia\Fortnox\Fortnox
