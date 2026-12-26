@@ -18,7 +18,7 @@ composer require bernskioldmedia/laravel-fortnox
 Publishing the config file is optional. You can publish the config file with:
 
 ```bash
-php artisan vendor:publish --provider="Bernskiold\LaravelFortnox\LaravelFortnoxServiceProvider" --tag="config"
+php artisan vendor:publish --tag="fortnox-config"
 ```
 
 You need to set your Fortnox app credentials in your `.env` file. You can obtain these credentials by creating an
@@ -35,25 +35,25 @@ FORTNOX_SCOPES=scope1,scope2,scope3
 
 Finally, you should register the command that refreshes access tokens automatically.
 
-In Laravel 12 and later, you register the command in your `routes/console.php` file:
+In your `routes/console.php` file:
 
 ```php
-use Bernskiold\LaravelFortnox\Commands\RefreshAccessToken;
+use BernskioldMedia\Fortnox\Commands\RefreshFortnoxAccessToken;
 use Illuminate\Support\Facades\Schedule;
 
-// Refresh the Fortnox access token if expired.
-Schedule::call(RefreshAccessToken::class)->everyMinute()->withoutOverlapping();
+// Refresh the Fortnox access token before it expires.
+Schedule::command(RefreshFortnoxAccessToken::class)->everyMinute()->withoutOverlapping();
 ```
 
-In Laravel 11 and earlier, you can register the command in your `app/Console/Kernel.php` file:
+If your app still has an `app/Console/Kernel.php` file, you can register it there instead:
 
 ```php
-use Bernskiold\LaravelFortnox\Commands\RefreshAccessToken;
+use BernskioldMedia\Fortnox\Commands\RefreshFortnoxAccessToken;
 
 protected function schedule(Schedule $schedule)
 {
-    // Refresh the Fortnox access token if expired.
-    $schedule->call(RefreshAccessToken::class)->everyMinute()->withoutOverlapping();
+    // Refresh the Fortnox access token before it expires.
+    $schedule->command(RefreshFortnoxAccessToken::class)->everyMinute()->withoutOverlapping();
 }
 ```
 
@@ -64,7 +64,7 @@ protected function schedule(Schedule $schedule)
 You can use the provided `Fortnox` facade to access the support endpoints. For example, to get a list of invoices:
 
 ```php
-use Bernskiold\LaravelFortnox\Facades\Fortnox;
+use BernskioldMedia\Fortnox\Facades\Fortnox;
 
 // This will return a collection of invoices.
 $invoices = Fortnox::invoices()->all()->get();
@@ -75,13 +75,13 @@ $invoices = Fortnox::invoices()->all()->get();
 By default the package will store the access token in the Laravel cache. However, you can change this storage provider,
 either to one of the built-in providers or to a custom one.
 
-To create a custom token storage provider, you need to implement the `Bernskiold\LaravelFortnox\Contracts\TokenStorage`
+To create a custom token storage provider, you need to implement the `BernskioldMedia\Fortnox\Contracts\TokenStorage`
 interface. You can then register your custom provider in the `fortnox.php` config file under the `storage_provider` key.
 
 The build-in storage providers are:
 
-- `Bernskiold\LaravelFortnox\StorageProviders\CacheTokenStorage`: Uses Laravel's cache to store the token.
-- `Bernskiold\LaravelFortnox\StorageProviders\LaravelSettingsStorage`: Uses Spatie's Laravel Settings package to store
+- `BernskioldMedia\Fortnox\TokenStorage\CacheTokenStorage`: Uses Laravel's cache to store the token.
+- `BernskioldMedia\Fortnox\TokenStorage\LaravelSettingsStorage`: Uses Spatie's Laravel Settings package to store
   the token.
 
 Both of these providers offer configuration settings in the `fortnox.php` config file.
