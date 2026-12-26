@@ -51,6 +51,19 @@ class LaravelSettingsStorage implements TokenStorage
      */
     public function getToken(): ?StoredToken
     {
+        $token = $this->readToken();
+
+        // Settings are loaded once per process, and another may have renewed it since.
+        if ($token?->expiresSoon()) {
+            app()->forgetInstance($this->settingsClass);
+            $token = $this->readToken();
+        }
+
+        return $token;
+    }
+
+    protected function readToken(): ?StoredToken
+    {
         $settings = app($this->settingsClass);
 
         if (empty($settings->{$this->settingName})) {

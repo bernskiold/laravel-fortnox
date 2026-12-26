@@ -17,6 +17,14 @@ class StoredToken implements Arrayable, Serializable
     ) {
     }
 
+    /**
+     * Whether it has expired or will within five minutes.
+     */
+    public function expiresSoon(): bool
+    {
+        return Carbon::now()->addMinutes(5)->greaterThanOrEqualTo($this->expiresAt);
+    }
+
     public function toArray()
     {
         return [

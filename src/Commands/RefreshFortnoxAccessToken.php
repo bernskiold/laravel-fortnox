@@ -5,12 +5,11 @@ namespace BernskioldMedia\Fortnox\Commands;
 use function app;
 
 use BernskioldMedia\Fortnox\Contracts\TokenStorage;
-use BernskioldMedia\Fortnox\Socialite\FortnoxSocialiteProvider;
+use BernskioldMedia\Fortnox\TokenRefresher;
 
 use function config;
 
 use Illuminate\Console\Command;
-use Laravel\Socialite\Two\Token;
 
 class RefreshFortnoxAccessToken extends Command
 {
@@ -35,18 +34,13 @@ class RefreshFortnoxAccessToken extends Command
         }
 
         // Refresh if token expires within 5 minutes (or is already expired)
-        if (now()->addMinutes(5)->lessThan($token->expiresAt) && ! $this->option('force')) {
+        if (! $token->expiresSoon() && ! $this->option('force')) {
             $this->info('Access token is still valid. No need to refresh. Use with --force to refresh anyway.');
 
             return self::SUCCESS;
         }
 
-        /**
-         * @var Token $newToken
-         */
-        $newToken = FortnoxSocialiteProvider::resolve()->refreshToken($token->refreshToken);
-
-        $storageProvider->storeToken($newToken);
+        app(TokenRefresher::class)->refresh((bool) $this->option('force'));
 
         $this->info('Access token refreshed successfully.');
 
