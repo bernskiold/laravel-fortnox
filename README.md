@@ -89,6 +89,14 @@ Fortnox::orders()->notInvoiced()->from(now()->subMonth())->search('customernumbe
 `print()` and `preview()` return the PDF as a string. Articles, invoices, offers and orders have a second version in
 Fortnox, which you reach with `v2()`, such as `Fortnox::invoices()->v2()->get(1)`.
 
+Upload and download files with their contents as a string:
+
+```php
+$file = Fortnox::inbox()->upload(file_get_contents($path), 'receipt.pdf', folderId: 'inbox_v');
+
+$contents = Fortnox::inbox()->download($file->Id);
+```
+
 ### Resources
 
 These are the methods of the facade, by area:
@@ -102,6 +110,7 @@ These are the methods of the facade, by area:
 | Assets | `assetFileConnections`, `assets`, `assetTypes` |
 | Payroll | `absenceTransactions`, `attendanceTransactions`, `employees`, `expenses`, `salaryTransactions`, `scheduleTimes`, `vacationDebtBasis` |
 | Company | `companyInformation`, `companySettings`, `emailSenders`, `euVatLimitRegulation`, `lockedPeriod`, `me` |
+| Files | `archive`, `fileAttachments`, `inbox` |
 
 ### Changing the token storage
 

@@ -5,6 +5,7 @@ namespace BernskioldMedia\Fortnox\Facades;
 use BernskioldMedia\Fortnox\Resources\AbsenceTransaction;
 use BernskioldMedia\Fortnox\Resources\Account;
 use BernskioldMedia\Fortnox\Resources\AccountChart;
+use BernskioldMedia\Fortnox\Resources\Archive;
 use BernskioldMedia\Fortnox\Resources\Article;
 use BernskioldMedia\Fortnox\Resources\ArticleFileConnection;
 use BernskioldMedia\Fortnox\Resources\ArticleUrlConnection;
@@ -25,7 +26,9 @@ use BernskioldMedia\Fortnox\Resources\EmailSender;
 use BernskioldMedia\Fortnox\Resources\Employee;
 use BernskioldMedia\Fortnox\Resources\EuVatLimitRegulation;
 use BernskioldMedia\Fortnox\Resources\Expense;
+use BernskioldMedia\Fortnox\Resources\FileAttachment;
 use BernskioldMedia\Fortnox\Resources\FinancialYear;
+use BernskioldMedia\Fortnox\Resources\Inbox;
 use BernskioldMedia\Fortnox\Resources\Invoice;
 use BernskioldMedia\Fortnox\Resources\InvoiceAccrual;
 use BernskioldMedia\Fortnox\Resources\InvoicePayment;
@@ -66,6 +69,7 @@ use Illuminate\Support\Facades\Facade;
  * @method static AbsenceTransaction absenceTransactions()
  * @method static Account accounts()
  * @method static AccountChart accountCharts()
+ * @method static Archive archive()
  * @method static Article articles()
  * @method static ArticleFileConnection articleFileConnections()
  * @method static ArticleUrlConnection articleUrlConnections()
@@ -86,7 +90,9 @@ use Illuminate\Support\Facades\Facade;
  * @method static Employee employees()
  * @method static EuVatLimitRegulation euVatLimitRegulation()
  * @method static Expense expenses()
+ * @method static FileAttachment fileAttachments()
  * @method static FinancialYear financialYears()
+ * @method static Inbox inbox()
  * @method static Invoice invoices()
  * @method static InvoiceAccrual invoiceAccruals()
  * @method static InvoicePayment invoicePayments()
